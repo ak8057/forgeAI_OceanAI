@@ -1,11 +1,23 @@
 import { Bell, Command, Menu, Search } from 'lucide-react'
 import { Brand } from './Brand'
+import { useLocation } from 'react-router-dom'
 
 interface TopbarProps {
   onOpenMobileNav: () => void
 }
 
 export function Topbar({ onOpenMobileNav }: TopbarProps) {
+  const { pathname } = useLocation()
+  const currentPage = {
+    '/': 'Overview',
+    '/new-build': 'New Build',
+    '/factory-floor': 'Factory Floor',
+    '/agent-blueprint': 'Agent Blueprint',
+    '/evaluation-lab': 'Evaluation Lab',
+    '/optimization-history': 'Optimization History',
+    '/playground': 'Playground',
+  }[pathname] ?? 'Workspace'
+
   return (
     <header className="topbar">
       <div className="flex min-w-0 items-center gap-3">
@@ -14,7 +26,7 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
         </button>
         <div className="lg:hidden"><Brand compact /></div>
         <div className="hidden items-center gap-2 text-xs text-zinc-500 lg:flex">
-          <span>Workspace</span><span className="text-zinc-700">/</span><span className="text-zinc-300">Overview</span>
+          <span>Workspace</span><span className="text-zinc-700">/</span><span className="text-zinc-300">{currentPage}</span>
         </div>
       </div>
       <div className="flex items-center gap-2 sm:gap-3">

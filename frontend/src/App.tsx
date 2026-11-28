@@ -4,9 +4,9 @@ import { EmptyState } from './components/EmptyState'
 import { Sidebar } from './components/Sidebar'
 import { Topbar } from './components/Topbar'
 import { Overview } from './pages/Overview'
+import { NewBuild } from './pages/NewBuild'
 
 const pages = [
-  { path: '/new-build', title: 'New Build', description: 'Start a new agent project when you are ready to define its purpose and workflow.' },
   { path: '/factory-floor', title: 'Factory Floor', description: 'Build activity and agent runs will be available here when the factory is connected.' },
   { path: '/agent-blueprint', title: 'Agent Blueprint', description: 'Your agent designs and workflow blueprints will live here.' },
   { path: '/evaluation-lab', title: 'Evaluation Lab', description: 'Evaluation tools and results will appear here once configured.' },
@@ -32,6 +32,7 @@ function App() {
         <main className="main-content" key={location.pathname}>
           <Routes>
             <Route path="/" element={<Overview />} />
+            <Route path="/new-build" element={<NewBuild />} />
             {pages.map((page) => (
               <Route
                 key={page.path}
