@@ -7,11 +7,15 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.documents import router as documents_router
+from app.api.agents import router as agents_router
+from app.api.groundability import router as groundability_router
+from app.api.intake import router as intake_router
+from app.api.llm import router as llm_router
 from app.api.routes import router
 from app.core.config import get_settings
 from app.core.database import Base, engine
 from app.core.logging import configure_logging
-from app.models import DocumentRecord, KnowledgeBase
+from app.models import AgentDefinitionRecord, DocumentRecord, GroundabilityEvaluation, IntakeSession, KnowledgeBase
 from app.services.document_errors import DocumentProcessingError
 
 settings = get_settings()
@@ -41,6 +45,10 @@ app.add_middleware(
 )
 app.include_router(router, prefix=settings.api_prefix)
 app.include_router(documents_router, prefix=settings.api_prefix)
+app.include_router(intake_router, prefix=settings.api_prefix)
+app.include_router(groundability_router, prefix=settings.api_prefix)
+app.include_router(agents_router, prefix=settings.api_prefix)
+app.include_router(llm_router, prefix=settings.api_prefix)
 
 
 @app.exception_handler(HTTPException)
@@ -53,7 +61,17 @@ async def http_exception_handler(_: Request, exc: HTTPException) -> JSONResponse
 
 
 @app.exception_handler(RequestValidationError)
-async def request_validation_exception_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
+async def request_validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    logger.info(
+        "API request validation failed",
+        extra={
+            "path": str(request.url.path),
+            "validation_errors": [
+                {"location": error.get("loc"), "message": error.get("msg"), "type": error.get("type")}
+                for error in exc.errors()
+            ]
+        },
+    )
     return JSONResponse(
         status_code=422,
         content={"error": {"code": "request_validation_error", "message": "The request did not match the API schema."}},

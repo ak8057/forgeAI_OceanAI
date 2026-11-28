@@ -8,9 +8,12 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.core.config import Settings
+from app.core.config import get_settings
 from app.core.database import Base, get_db
 from app.main import app
 from app.services.document_intelligence import DocumentIntelligenceService, get_document_service
+from app.services.llm_provider import get_llm_provider
+from app.services.mock_llm import MockLLMProvider
 from app.services.vector_store import ChromaVectorStore
 from tests.fakes import MockEmbeddingProvider
 
@@ -69,6 +72,7 @@ def test_client(
         _env_file=None,
         document_storage_dir=temporary_storage / "api-uploads",
         chroma_persist_dir=temporary_storage / "api-chroma",
+        requirements_storage_dir=temporary_storage / "requirements",
         database_url=f"sqlite:///{temporary_storage / 'api.db'}",
         chunk_size=128,
         chunk_overlap=24,
@@ -80,9 +84,13 @@ def test_client(
     )
     app.dependency_overrides[get_db] = override_get_db
     app.dependency_overrides[get_document_service] = lambda: service
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_llm_provider] = lambda: MockLLMProvider()
     app.state.test_document_service = service
+    app.state.test_settings = settings
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
     del app.state.test_document_service
+    del app.state.test_settings
     test_engine.dispose()

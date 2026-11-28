@@ -135,6 +135,46 @@ class ChromaVectorStore:
             )
         return hits
 
+    def get_document_chunks(self, knowledge_base_id: str, document_id: str, limit: int = 3) -> list[VectorSearchHit]:
+        if limit < 1:
+            raise ValueError("limit must be greater than zero.")
+        try:
+            collection = self._get_collection(knowledge_base_id)
+            if collection is None:
+                return []
+            result = collection.get(
+                where={"document_id": document_id},
+                limit=limit,
+                include=["documents", "metadatas"],
+            )
+        except VectorStoreError:
+            raise
+        except Exception as exc:
+            logger.exception("Could not retrieve representative document chunks")
+            raise VectorStoreError("Representative document chunks could not be retrieved.") from exc
+
+        chunks = []
+        for chunk_id, text, metadata in zip(
+            result["ids"],
+            result["documents"],
+            result["metadatas"],
+            strict=True,
+        ):
+            chunks.append(
+                VectorSearchHit(
+                    chunk_id=chunk_id,
+                    document_id=str(metadata["document_id"]),
+                    document_name=str(metadata["document_name"]),
+                    text=text or "",
+                    source_type=str(metadata["source_type"]),
+                    page_number=metadata.get("page_number"),
+                    row_number=metadata.get("row_number"),
+                    paragraph_index=metadata.get("paragraph_index"),
+                    distance=0.0,
+                )
+            )
+        return chunks
+
     def delete_document(self, knowledge_base_id: str, document_id: str) -> None:
         try:
             collection = self._get_collection(knowledge_base_id)

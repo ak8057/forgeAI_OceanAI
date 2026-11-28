@@ -15,6 +15,7 @@ from app.schemas.documents import (
     SearchResponse,
     UploadResponse,
 )
+from app.schemas.intake import KnowledgeBaseListItem
 from app.services.document_errors import DocumentProcessingError
 from app.services.document_intelligence import DocumentIntelligenceService, get_document_service
 
@@ -154,6 +155,14 @@ async def search_knowledge_base(
     except DocumentProcessingError as exc:
         raise _http_error(exc) from exc
     return SearchResponse(knowledge_base_id=knowledge_base_id, query=request.query, results=results)
+
+
+@router.get("/knowledge-bases", response_model=list[KnowledgeBaseListItem])
+async def list_knowledge_bases(
+    db: Session = Depends(get_db),
+    service: DocumentIntelligenceService = Depends(get_document_service),
+) -> list[KnowledgeBaseListItem]:
+    return await run_in_threadpool(service.list_knowledge_bases, db)
 
 
 @router.get(

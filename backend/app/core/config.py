@@ -18,6 +18,18 @@ class Settings(BaseSettings):
     chunk_size: int = Field(default=1000, ge=1)
     chunk_overlap: int = Field(default=150, ge=0)
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    llm_provider: str = "groq"
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_model: str = "openai/gpt-oss-120b"
+    llm_api_key: str | None = None
+    llm_timeout: float = Field(default=60, gt=0, le=300)
+    llm_max_output_tokens: int = Field(default=4096, ge=128, le=32768)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_retry_delay_seconds: float = Field(default=0.5, ge=0, le=10)
+    llm_max_retry_wait_seconds: float = Field(default=10, ge=0, le=60)
+    requirements_storage_dir: Path = Path("storage/requirements")
+    intake_chunks_per_document: int = Field(default=3, ge=1, le=10)
+    intake_max_context_chars: int = Field(default=12000, ge=1000, le=100000)
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
@@ -25,6 +37,11 @@ class Settings(BaseSettings):
     def validate_chunk_settings(self) -> "Settings":
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
+        if self.llm_provider not in {"groq", "openai-compatible", "ollama", "mock"}:
+            raise ValueError("llm_provider must be groq, openai-compatible, ollama, or mock")
+        if self.llm_provider == "groq" and not self.llm_base_url.startswith("https://"):
+            raise ValueError("Groq requires an HTTPS base URL")
+        self.llm_base_url = self.llm_base_url.rstrip("/")
         return self
 
     @property

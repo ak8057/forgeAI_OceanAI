@@ -1,3 +1,15 @@
-from app.models.documents import DocumentRecord, KnowledgeBase
+from app.models.documents import (
+    AgentDefinitionRecord,
+    DocumentRecord,
+    GroundabilityEvaluation,
+    IntakeSession,
+    KnowledgeBase,
+)
 
-__all__ = ["DocumentRecord", "KnowledgeBase"]
+__all__ = [
+    "AgentDefinitionRecord",
+    "DocumentRecord",
+    "GroundabilityEvaluation",
+    "IntakeSession",
+    "KnowledgeBase",
+]

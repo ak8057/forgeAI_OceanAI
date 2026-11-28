@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings, get_settings
 from app.models.documents import DocumentRecord, KnowledgeBase, utc_now
 from app.schemas.documents import KnowledgeBaseResponse, SearchResult
+from app.schemas.intake import KnowledgeBaseListItem
 from app.services.chunking import chunk_document
 from app.services.document_errors import (
     DocumentNotFoundError,
@@ -323,6 +324,30 @@ class DocumentIntelligenceService:
             chunk_count=sum(document.chunk_count for document in documents),
             documents=documents,
         )
+
+    def list_knowledge_bases(self, db: Session) -> list[KnowledgeBaseListItem]:
+        rows = db.execute(
+            select(
+                KnowledgeBase.knowledge_base_id,
+                KnowledgeBase.name,
+                KnowledgeBase.created_at,
+                func.count(DocumentRecord.document_id),
+                func.coalesce(func.sum(DocumentRecord.chunk_count), 0),
+            )
+            .outerjoin(DocumentRecord, DocumentRecord.knowledge_base_id == KnowledgeBase.knowledge_base_id)
+            .group_by(KnowledgeBase.knowledge_base_id)
+            .order_by(KnowledgeBase.created_at.desc())
+        ).all()
+        return [
+            KnowledgeBaseListItem(
+                knowledge_base_id=knowledge_base_id,
+                name=name,
+                created_at=created_at,
+                document_count=document_count,
+                chunk_count=chunk_count,
+            )
+            for knowledge_base_id, name, created_at, document_count, chunk_count in rows
+        ]
 
     def delete_document(self, db: Session, document_id: str) -> None:
         document = self.get_document(db, document_id)
