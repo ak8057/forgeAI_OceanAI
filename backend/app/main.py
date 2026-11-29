@@ -1,21 +1,34 @@
 import logging
 from contextlib import asynccontextmanager
 
+from sqlalchemy import Engine, inspect, text
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.documents import router as documents_router
+from app.api.evaluations import router as evaluations_router
 from app.api.agents import router as agents_router
 from app.api.groundability import router as groundability_router
 from app.api.intake import router as intake_router
+from app.api.judge import router as judge_router
 from app.api.llm import router as llm_router
 from app.api.routes import router
 from app.core.config import get_settings
 from app.core.database import Base, engine
 from app.core.logging import configure_logging
-from app.models import AgentDefinitionRecord, DocumentRecord, GroundabilityEvaluation, IntakeSession, KnowledgeBase
+from app.models import (
+    AgentDefinitionRecord,
+    DocumentRecord,
+    EvaluationSetRecord,
+    EvaluationTestCaseRecord,
+    EvaluationRunRecord,
+    EvaluationCaseResultRecord,
+    GroundabilityEvaluation,
+    IntakeSession,
+    KnowledgeBase,
+)
 from app.services.document_errors import DocumentProcessingError
 
 settings = get_settings()
@@ -23,9 +36,27 @@ configure_logging(settings.log_level)
 logger = logging.getLogger(__name__)
 
 
+def _migrate_evaluation_coverage_columns(database_engine: Engine = engine) -> None:
+    columns = {column["name"] for column in inspect(database_engine).get_columns("evaluation_sets")}
+    additions = {
+        "required_topics_json": "TEXT NOT NULL DEFAULT '[]'",
+        "covered_topics_json": "TEXT NOT NULL DEFAULT '[]'",
+        "missing_topics_json": "TEXT NOT NULL DEFAULT '[]'",
+        "coverage_percentage": "FLOAT NOT NULL DEFAULT 0",
+        "validation_status": "VARCHAR(24) NOT NULL DEFAULT 'NOT_EVALUATED'",
+    }
+    missing = {name: declaration for name, declaration in additions.items() if name not in columns}
+    if not missing:
+        return
+    with database_engine.begin() as connection:
+        for name, declaration in missing.items():
+            connection.execute(text(f"ALTER TABLE evaluation_sets ADD COLUMN {name} {declaration}"))
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    _migrate_evaluation_coverage_columns()
     logger.info("Starting %s", settings.app_name)
     yield
     logger.info("Stopping %s", settings.app_name)
@@ -48,6 +79,8 @@ app.include_router(documents_router, prefix=settings.api_prefix)
 app.include_router(intake_router, prefix=settings.api_prefix)
 app.include_router(groundability_router, prefix=settings.api_prefix)
 app.include_router(agents_router, prefix=settings.api_prefix)
+app.include_router(evaluations_router, prefix=settings.api_prefix)
+app.include_router(judge_router, prefix=settings.api_prefix)
 app.include_router(llm_router, prefix=settings.api_prefix)
 
 

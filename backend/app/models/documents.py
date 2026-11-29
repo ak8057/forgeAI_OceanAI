@@ -117,3 +117,108 @@ class AgentDefinitionRecord(Base):
     )
     definition_json: Mapped[str] = mapped_column(nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class EvaluationSetRecord(Base):
+    __tablename__ = "evaluation_sets"
+    __table_args__ = (
+        UniqueConstraint("agent_id", "set_version", name="uq_evaluation_set_agent_version"),
+        Index("ix_evaluation_set_agent_id", "agent_id"),
+    )
+
+    evaluation_set_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    agent_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    set_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    knowledge_base_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_bases.knowledge_base_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    source_session_id: Mapped[str] = mapped_column(
+        ForeignKey("intake_sessions.session_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    groundability_evaluation_id: Mapped[str] = mapped_column(
+        ForeignKey("groundability_evaluations.evaluation_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    generation_prompt_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    total_cases: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    category_counts_json: Mapped[str] = mapped_column(nullable=False, default="{}")
+    validation_errors_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    required_topics_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    covered_topics_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    missing_topics_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    coverage_percentage: Mapped[float] = mapped_column(default=0, nullable=False)
+    validation_status: Mapped[str] = mapped_column(String(24), nullable=False, default="NOT_EVALUATED")
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class EvaluationTestCaseRecord(Base):
+    __tablename__ = "evaluation_test_cases"
+    __table_args__ = (
+        UniqueConstraint("evaluation_set_id", "ordinal", name="uq_evaluation_test_case_ordinal"),
+        Index("ix_evaluation_test_case_set_id", "evaluation_set_id"),
+    )
+
+    test_case_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    evaluation_set_id: Mapped[str] = mapped_column(
+        ForeignKey("evaluation_sets.evaluation_set_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    test_case_json: Mapped[str] = mapped_column(nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class EvaluationRunRecord(Base):
+    __tablename__ = "evaluation_runs"
+    __table_args__ = (
+        Index("ix_evaluation_run_agent_id", "agent_id"),
+        Index("ix_evaluation_run_evaluation_set_id", "evaluation_set_id"),
+    )
+
+    evaluation_run_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    evaluation_set_id: Mapped[str] = mapped_column(
+        ForeignKey("evaluation_sets.evaluation_set_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    agent_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    knowledge_base_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_bases.knowledge_base_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    set_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    generation_prompt_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    scoring_method: Mapped[str] = mapped_column(String(120), nullable=False)
+    total_cases: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    passed_cases: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    failed_cases: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    scorecard_json: Mapped[str | None] = mapped_column(nullable=True)
+    error_message: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class EvaluationCaseResultRecord(Base):
+    __tablename__ = "evaluation_case_results"
+    __table_args__ = (
+        UniqueConstraint("evaluation_run_id", "test_case_id", name="uq_evaluation_run_test_case"),
+        Index("ix_evaluation_case_result_run_id", "evaluation_run_id"),
+    )
+
+    result_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    evaluation_run_id: Mapped[str] = mapped_column(
+        ForeignKey("evaluation_runs.evaluation_run_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    test_case_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    result_json: Mapped[str] = mapped_column(nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)

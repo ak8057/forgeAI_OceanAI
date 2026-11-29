@@ -30,6 +30,7 @@ class InvalidAgentPlanProvider(LLMProvider):
         system_prompt: str,
         user_prompt: str,
         response_format: dict[str, Any] | None = None,
+        max_output_tokens: int | None = None,
     ) -> LLMResult:
         self.calls += 1
         content = "not-json" if self.malformed else json.dumps({"ordered_capability_ids": ["unknown-id"]})

@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     requirements_storage_dir: Path = Path("storage/requirements")
     intake_chunks_per_document: int = Field(default=3, ge=1, le=10)
     intake_max_context_chars: int = Field(default=12000, ge=1000, le=100000)
+    evaluation_max_context_chars: int = Field(default=30000, ge=1000, le=100000)
+    evaluation_chunks_per_document: int = Field(default=30, ge=1, le=200)
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

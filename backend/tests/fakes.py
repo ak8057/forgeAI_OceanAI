@@ -25,7 +25,7 @@ class InterviewQuestionMockProvider(MockLLMProvider):
         super().__init__()
         self.complete_after = complete_after
 
-    def complete(self, system_prompt, user_prompt, response_format=None):
+    def complete(self, system_prompt, user_prompt, response_format=None, max_output_tokens=None):
         if response_format and response_format.get("json_schema", {}).get("name") == "InterviewTurn":
             payload = self._input_payload(user_prompt)
             questions_asked = payload.get("questions_already_asked", 0)

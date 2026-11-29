@@ -44,6 +44,7 @@ class LLMProvider(ABC):
         system_prompt: str,
         user_prompt: str,
         response_format: dict[str, Any] | None = None,
+        max_output_tokens: int | None = None,
     ) -> LLMResult:
         raise NotImplementedError
 
@@ -58,6 +59,7 @@ class LLMProvider(ABC):
         retries: int = 1,
         validate_result: Callable[[T], T] | None = None,
         normalize_payload: Callable[[Any], Any] | None = None,
+        max_output_tokens: int | None = None,
     ) -> tuple[T, LLMResult]:
         schema_name = re.sub(r"[^a-zA-Z0-9_-]", "_", schema.__name__)[:64]
         response_format = {
@@ -71,11 +73,19 @@ class LLMProvider(ABC):
         correction = ""
         last_error: Exception | None = None
         for attempt in range(retries + 1):
-            result = self.complete(
-                system_prompt,
-                f"{user_prompt}{correction}",
-                response_format=response_format,
-            )
+            if max_output_tokens is None:
+                result = self.complete(
+                    system_prompt,
+                    f"{user_prompt}{correction}",
+                    response_format=response_format,
+                )
+            else:
+                result = self.complete(
+                    system_prompt,
+                    f"{user_prompt}{correction}",
+                    response_format=response_format,
+                    max_output_tokens=max_output_tokens,
+                )
             try:
                 data = json.loads(result.content)
                 if normalize_payload:
@@ -210,6 +220,15 @@ class OpenAICompatibleProvider(LLMProvider):
                     retry_after = self._retry_after_seconds(response)
                     self._sleep(attempt, retry_after)
                     continue
+                provider_error_code = None
+                provider_error_type = None
+                try:
+                    provider_error = response.json().get("error", {})
+                    if isinstance(provider_error, dict):
+                        provider_error_code = provider_error.get("code")
+                        provider_error_type = provider_error.get("type")
+                except (ValueError, AttributeError):
+                    pass
                 logger.warning(
                     "LLM provider returned a retryable error",
                     extra={
@@ -217,6 +236,11 @@ class OpenAICompatibleProvider(LLMProvider):
                         "model": self.model_name,
                         "status_code": response.status_code,
                         "latency_ms": round(elapsed_ms, 2),
+                        "provider_error_code": provider_error_code,
+                        "provider_error_type": provider_error_type,
+                        "retry_after_seconds": self._retry_after_seconds(response),
+                        "remaining_tokens": response.headers.get("x-ratelimit-remaining-tokens"),
+                        "token_reset": response.headers.get("x-ratelimit-reset-tokens"),
                     },
                 )
                 if response.status_code == 429:
@@ -231,6 +255,26 @@ class OpenAICompatibleProvider(LLMProvider):
                 return response, elapsed_ms
 
             if response.is_error:
+                error_code = None
+                error_type = None
+                generated_case_count = None
+                try:
+                    provider_error = response.json().get("error", {})
+                    if isinstance(provider_error, dict):
+                        error_code = provider_error.get("code")
+                        error_type = provider_error.get("type")
+                        failed_generation = provider_error.get("failed_generation")
+                        if isinstance(failed_generation, str):
+                            try:
+                                generated_payload = json.loads(failed_generation)
+                            except json.JSONDecodeError:
+                                generated_payload = None
+                            if isinstance(generated_payload, dict) and isinstance(
+                                generated_payload.get("cases"), list
+                            ):
+                                generated_case_count = len(generated_payload["cases"])
+                except (ValueError, AttributeError):
+                    pass
                 logger.warning(
                     "LLM provider rejected a request",
                     extra={
@@ -238,6 +282,9 @@ class OpenAICompatibleProvider(LLMProvider):
                         "model": self.model_name,
                         "status_code": response.status_code,
                         "latency_ms": round(elapsed_ms, 2),
+                        "provider_error_code": error_code,
+                        "provider_error_type": error_type,
+                        "generated_case_count": generated_case_count,
                     },
                 )
                 raise LLMProviderError(f"The LLM provider rejected the request (HTTP {response.status_code}).")
@@ -264,6 +311,7 @@ class OpenAICompatibleProvider(LLMProvider):
         system_prompt: str,
         user_prompt: str,
         response_format: dict[str, Any] | None = None,
+        max_output_tokens: int | None = None,
     ) -> LLMResult:
         format_was_requested = response_format is not None
         requested_format = response_format
@@ -276,7 +324,7 @@ class OpenAICompatibleProvider(LLMProvider):
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": 0.2,
-            "max_completion_tokens": self.max_output_tokens,
+            "max_completion_tokens": max_output_tokens or self.max_output_tokens,
         }
         if requested_format:
             payload["response_format"] = requested_format

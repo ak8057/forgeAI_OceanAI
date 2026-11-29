@@ -41,7 +41,13 @@ class GroundabilityMockProvider(LLMProvider):
         marker = "INPUT_JSON:\n"
         return json.loads(prompt.rsplit(marker, 1)[1])
 
-    def complete(self, system_prompt, user_prompt, response_format=None) -> LLMResult:
+    def complete(
+        self,
+        system_prompt,
+        user_prompt,
+        response_format=None,
+        max_output_tokens=None,
+    ) -> LLMResult:
         self.calls += 1
         if self.malformed:
             return LLMResult(

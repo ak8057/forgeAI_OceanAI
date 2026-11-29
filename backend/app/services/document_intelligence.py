@@ -294,6 +294,36 @@ class DocumentIntelligenceService:
             for hit in hits
         ]
 
+    def get_document_chunks(
+        self,
+        db: Session,
+        knowledge_base_id: str,
+        document_id: str,
+        limit: int,
+    ) -> list[SearchResult]:
+        normalized_knowledge_base_id = self._normalize_knowledge_base_id(knowledge_base_id)
+        document = self.get_document(db, document_id)
+        if document.knowledge_base_id != normalized_knowledge_base_id:
+            raise InvalidKnowledgeBaseError("Document does not belong to this knowledge base.")
+        return [
+            SearchResult(
+                chunk_id=hit.chunk_id,
+                document_id=hit.document_id,
+                document_name=hit.document_name,
+                text=hit.text,
+                source_type=hit.source_type,
+                page_number=hit.page_number,
+                row_number=hit.row_number,
+                paragraph_index=hit.paragraph_index,
+                distance=hit.distance,
+            )
+            for hit in self.vector_store.get_document_chunks(
+                normalized_knowledge_base_id,
+                document.document_id,
+                limit=limit,
+            )
+        ]
+
     def get_document(self, db: Session, document_id: str) -> DocumentRecord:
         try:
             normalized_id = str(UUID(document_id))

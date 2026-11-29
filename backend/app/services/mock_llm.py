@@ -119,6 +119,7 @@ class MockLLMProvider(LLMProvider):
         system_prompt: str,
         user_prompt: str,
         response_format: dict[str, Any] | None = None,
+        max_output_tokens: int | None = None,
     ) -> LLMResult:
         started = time.perf_counter()
         if self._responses:

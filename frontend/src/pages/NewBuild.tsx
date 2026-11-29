@@ -22,17 +22,21 @@ import {
   evaluateGroundability,
   finalizeIntake,
   generateAgentDefinition,
+  generateEvaluationSet,
   getAgentDefinition,
+  getEvaluationSet,
   getGroundability,
   getIntakeSession,
   getKnowledgeBase,
   getLLMProviderInfo,
   listKnowledgeBases,
   listAgentDefinitions,
+  listEvaluationSets,
   startIntake,
   uploadDocuments,
   type DocumentResponse,
   type AgentDefinition,
+  type EvaluationSet,
   type IntakeSession,
   type GroundabilityEvaluation,
   type GroundabilityRequirementResult,
@@ -60,7 +64,7 @@ function formatBytes(bytes: number): string {
 }
 
 function errorMessage(error: unknown): string {
-  if (axios.isAxiosError<{ error?: { message?: string }; detail?: string | { message?: string } }>(error)) {
+  if (axios.isAxiosError<{ error?: { message?: string; evaluation_set_id?: string }; detail?: string | { message?: string } }>(error)) {
     const detail = error.response?.data.detail
     return error.response?.data.error?.message
       ?? (typeof detail === 'string' ? detail : detail?.message)
@@ -119,6 +123,8 @@ export function NewBuild() {
   const [groundabilityError, setGroundabilityError] = useState<string | null>(null)
   const [agentDefinition, setAgentDefinition] = useState<AgentDefinition | null>(null)
   const [agentError, setAgentError] = useState<string | null>(null)
+  const [evaluationSet, setEvaluationSet] = useState<EvaluationSet | null>(null)
+  const [evaluationError, setEvaluationError] = useState<string | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [isWorking, setIsWorking] = useState(false)
@@ -167,6 +173,23 @@ export function NewBuild() {
   useEffect(() => {
     if (agentDefinition) sessionStorage.setItem('forgeai-agent-id', agentDefinition.agent_id)
   }, [agentDefinition])
+
+  useEffect(() => {
+    let active = true
+    if (!agentDefinition) {
+      setEvaluationSet(null)
+      setEvaluationError(null)
+      return () => { active = false }
+    }
+    void listEvaluationSets(agentDefinition.agent_id).then(async (sets) => {
+      if (!active || sets.length === 0) return
+      const restored = await getEvaluationSet(sets[0].evaluation_set_id)
+      if (active) setEvaluationSet(restored)
+    }).catch((error: unknown) => {
+      if (active) setEvaluationError(errorMessage(error))
+    })
+    return () => { active = false }
+  }, [agentDefinition?.agent_id])
 
   useEffect(() => {
     let active = true
@@ -325,6 +348,8 @@ export function NewBuild() {
         setGroundabilityError(null)
         setAgentDefinition(null)
         setAgentError(null)
+        setEvaluationSet(null)
+        setEvaluationError(null)
         sessionStorage.removeItem('forgeai-agent-id')
       }
     } catch (error) {
@@ -383,6 +408,29 @@ export function NewBuild() {
     }
   }
 
+  const handleGenerateEvaluationSet = async () => {
+    if (!agentDefinition || isWorking) return
+    setIsWorking(true)
+    setEvaluationError(null)
+    try {
+      setEvaluationSet(await generateEvaluationSet(agentDefinition.agent_id))
+    } catch (error) {
+      setEvaluationError(errorMessage(error))
+      if (axios.isAxiosError<{ error?: { evaluation_set_id?: string } }>(error)) {
+        const failedSetId = error.response?.data.error?.evaluation_set_id
+        if (failedSetId) {
+          try {
+            setEvaluationSet(await getEvaluationSet(failedSetId))
+          } catch (loadError) {
+            setEvaluationError(`${errorMessage(error)} ${errorMessage(loadError)}`)
+          }
+        }
+      }
+    } finally {
+      setIsWorking(false)
+    }
+  }
+
   const startFresh = () => {
     setSession(null)
     setBrief('')
@@ -409,7 +457,9 @@ export function NewBuild() {
   const activeStep = !session
     ? 1
     : session.status === 'COMPLETED'
-      ? groundability?.status === 'COMPLETED' ? 6 : 5
+      ? groundability?.status === 'COMPLETED'
+        ? evaluationSet?.status === 'COMPLETED' ? 7 : agentDefinition ? 7 : 6
+        : 5
       : interviewComplete ? 4 : 3
 
   return (
@@ -440,6 +490,7 @@ export function NewBuild() {
         <Step number={4} title="Requirements" active={activeStep === 4} complete={session?.status === 'COMPLETED' && Boolean(groundability)} />
         <Step number={5} title="Groundability" active={activeStep === 5} complete={groundability?.status === 'COMPLETED'} />
         <Step number={6} title="Agent Blueprint" active={activeStep === 6 && !agentDefinition} complete={Boolean(agentDefinition)} />
+        <Step number={7} title="Evaluation Set" active={activeStep === 7} complete={evaluationSet?.status === 'COMPLETED'} />
       </div>
 
       {!session && (
@@ -1009,6 +1060,172 @@ export function NewBuild() {
                   </section>
                 </div>
               </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {agentDefinition && (
+        <section className="surface-card mt-5 overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={15} className="text-cyan-200" />
+              <div>
+                <h2 className="text-sm font-medium text-zinc-200">Evaluation Set</h2>
+                <p className="mt-1 text-[10px] text-zinc-500">
+                  Generate source-grounded behavioral tests for {agentDefinition.name}.
+                </p>
+              </div>
+            </div>
+            <Button size="sm" onClick={() => void handleGenerateEvaluationSet()} disabled={isWorking}>
+              {isWorking ? <LoaderCircle size={13} className="animate-spin" /> : <Sparkles size={13} />}
+              {isWorking ? 'Generating…' : evaluationSet ? 'Generate new version' : 'Generate evaluation set'}
+            </Button>
+          </div>
+          {evaluationError && (
+            <div className="border-b border-red-400/10 bg-red-400/[0.025] px-5 py-3 text-xs text-red-200">
+              {evaluationError}
+            </div>
+          )}
+          {!evaluationSet ? (
+            <p className="px-5 py-4 text-[10px] leading-5 text-zinc-500">
+              Evaluation cases will be generated from this agent’s requirements and indexed source passages. Each answerable case must retain verified document evidence.
+            </p>
+          ) : (
+            <div className="space-y-4 p-5">
+              <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+                <div className="rounded-lg border border-line p-3">
+                  <p className="text-[9px] uppercase tracking-wide text-zinc-500">Status · version</p>
+                  <p className={`mt-1 text-xs ${evaluationSet.validation_status === 'INCOMPLETE' ? 'text-amber-200' : 'text-zinc-200'}`}>
+                    {evaluationSet.validation_status} · v{evaluationSet.set_version}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-line p-3">
+                  <p className="text-[9px] uppercase tracking-wide text-zinc-500">Total cases</p>
+                  <p className="mt-1 text-xs text-zinc-200">{evaluationSet.total_cases}</p>
+                </div>
+                {([
+                  ['ANSWERABLE', 'Evidence-backed'],
+                  ['OUT_OF_SCOPE', 'Out of scope'],
+                  ['EDGE_CASE', 'Edge cases'],
+                ] as const).map(([category, label]) => (
+                  <div className="rounded-lg border border-line p-3" key={category}>
+                    <p className="text-[9px] uppercase tracking-wide text-zinc-500">{label}</p>
+                    <p className="mt-1 text-xs text-zinc-200">{evaluationSet.category_counts[category] ?? 0}</p>
+                  </div>
+                ))}
+                <div className="rounded-lg border border-line p-3">
+                  <p className="text-[9px] uppercase tracking-wide text-zinc-500">Topic coverage</p>
+                  <p className="mt-1 text-xs text-zinc-200">{evaluationSet.coverage_percentage}%</p>
+                  <p className="mt-1 text-[9px] text-zinc-500">
+                    {evaluationSet.required_topics.filter((topic) => topic.topic_kind === 'LEAF' && topic.evidence_verified && evaluationSet.covered_topics.includes(topic.topic_id)).length} / {evaluationSet.required_topics.filter((topic) => topic.topic_kind === 'LEAF' && topic.evidence_verified).length} evidence-supported topics
+                  </p>
+                </div>
+              </div>
+              <p className="text-[9px] text-zinc-600">
+                Prompt v{evaluationSet.generation_prompt_version} · KB {evaluationSet.knowledge_base_id}
+              </p>
+              {evaluationSet.validation_errors.length > 0 && (
+                <div className="rounded-lg border border-amber-400/15 bg-amber-400/[0.03] p-3 text-[10px] leading-5 text-amber-100/80">
+                  <p className="font-medium">Generation validation</p>
+                  <ul className="mt-1 list-inside list-disc">
+                    {evaluationSet.validation_errors.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}
+                  </ul>
+                </div>
+              )}
+              {evaluationSet.required_topics.length > 0 && (
+                <section className="rounded-lg border border-line p-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-medium text-zinc-300">Deterministic topic coverage</p>
+                      <p className="mt-1 text-[9px] text-zinc-500">
+                        Required factual topics are checked against cited source chunks.
+                      </p>
+                    </div>
+                    <span className={`rounded border px-2 py-1 text-[9px] ${evaluationSet.missing_topics.length > 0 ? 'border-amber-400/20 text-amber-200' : 'border-emerald-400/20 text-emerald-200'}`}>
+                      {evaluationSet.missing_topics.length > 0 ? `${evaluationSet.missing_topics.length} missing` : 'Complete'}
+                    </span>
+                  </div>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {evaluationSet.required_topics.map((topic) => {
+                      const missing = evaluationSet.missing_topics.includes(topic.topic_id)
+                      const covered = evaluationSet.covered_topics.includes(topic.topic_id)
+                      return (
+                        <li className={`rounded border p-2 ${missing ? 'border-amber-400/15 bg-amber-400/[0.025]' : 'border-line bg-white/[0.01]'}`} key={topic.topic_id}>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] text-zinc-300">{topic.topic_name}</span>
+                            <span className={`text-[8px] uppercase ${missing ? 'text-amber-200' : covered ? 'text-emerald-200' : 'text-zinc-500'}`}>
+                              {missing ? 'Missing' : covered ? 'Covered' : topic.evidence_verified ? topic.topic_kind : 'Not verified'}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[8px] text-zinc-600">
+                            {topic.evidence_verified
+                              ? `${topic.supporting_document_ids.length} source document(s) · ${topic.supporting_chunk_ids.length} verified chunk(s)`
+                              : 'No verified document evidence'}
+                          </p>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+              )}
+              {evaluationSet.cases.length > 0 && (
+                <ul className="space-y-2">
+                  {evaluationSet.cases.map((testCase, index) => (
+                    <li className="rounded-lg border border-line bg-white/[0.012] p-3" key={testCase.test_case_id}>
+                      <details>
+                        <summary className="cursor-pointer list-none">
+                          <span className="mr-2 font-mono text-[9px] text-zinc-600">{String(index + 1).padStart(2, '0')}</span>
+                          <span className="mr-2 rounded border border-line px-1.5 py-0.5 text-[8px] text-zinc-400">{testCase.category.replace(/_/g, ' ')}</span>
+                          <span className="mr-2 rounded border border-cyan-400/15 px-1.5 py-0.5 text-[8px] text-cyan-200/80">{testCase.expected_behavior.replace(/_/g, ' ')}</span>
+                          <span className="text-[10px] leading-5 text-zinc-300">{testCase.question}</span>
+                        </summary>
+                        <div className="mt-3 space-y-3 border-t border-line/70 pt-3">
+                          <div>
+                            {testCase.topic_id && (
+                              <p className="text-[9px] uppercase tracking-wide text-cyan-200/70">
+                                Topic: {evaluationSet.required_topics.find((topic) => topic.topic_id === testCase.topic_id)?.topic_name ?? testCase.topic_id}
+                              </p>
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-[9px] uppercase tracking-wide text-zinc-600">
+                              {testCase.expected_behavior === 'REFUSE' ? 'Expected refusal' : testCase.expected_behavior === 'CLARIFY' ? 'Expected clarification' : 'Expected answer'}
+                            </p>
+                            <p className="mt-1 whitespace-pre-wrap text-[10px] leading-5 text-zinc-300">
+                              {testCase.expected_refusal ?? testCase.expected_answer}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[9px] uppercase tracking-wide text-zinc-600">Evaluation criteria</p>
+                            <ul className="mt-1 list-inside list-disc space-y-1 text-[10px] leading-4 text-zinc-400">
+                              {testCase.evaluation_criteria.map((criterion) => <li key={criterion}>{criterion}</li>)}
+                            </ul>
+                          </div>
+                          {testCase.expected_evidence.length > 0 && (
+                            <div>
+                              <p className="text-[9px] uppercase tracking-wide text-zinc-600">Verified source evidence</p>
+                              <ul className="mt-1 space-y-2">
+                                {testCase.expected_evidence.map((evidence) => (
+                                  <li className="rounded border border-cyan-400/10 bg-cyan-400/[0.02] p-2" key={evidence.chunk_id}>
+                                    <p className="break-all font-mono text-[8px] text-cyan-200/70">
+                                      Document {evidence.document_id} · chunk {evidence.chunk_id}
+                                      {evidence.page_number ? ` · page ${evidence.page_number}` : ''}
+                                      {evidence.row_number ? ` · row ${evidence.row_number}` : ''}
+                                      {evidence.paragraph_index !== null ? ` · paragraph ${evidence.paragraph_index}` : ''}
+                                    </p>
+                                    <p className="mt-1 whitespace-pre-wrap text-[9px] leading-4 text-zinc-400">{evidence.excerpt}</p>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
         </section>

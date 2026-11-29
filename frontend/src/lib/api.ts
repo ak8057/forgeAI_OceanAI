@@ -327,6 +327,167 @@ export interface AgentDefinition {
   created_at: string
 }
 
+export type EvaluationCategory = 'ANSWERABLE' | 'OUT_OF_SCOPE' | 'EDGE_CASE'
+export type EvaluationExpectedBehavior = 'ANSWER_WITH_EVIDENCE' | 'REFUSE' | 'CLARIFY'
+export type EvaluationSetStatus = 'GENERATING' | 'COMPLETED' | 'INCOMPLETE' | 'NOT_EVALUATED' | 'FAILED'
+
+export interface EvaluationTopic {
+  topic_id: string
+  topic_name: string
+  supporting_document_ids: string[]
+  supporting_chunk_ids: string[]
+  required_behavior: 'ANSWER_WITH_EVIDENCE' | 'CLARIFY' | 'NON_DOCUMENT_CAPABILITY'
+  evidence_verified: boolean
+  topic_kind: 'GROUP' | 'LEAF' | 'CAPABILITY'
+  child_topic_ids: string[]
+}
+
+export interface EvaluationEvidence {
+  document_id: string
+  chunk_id: string
+  excerpt: string
+  page_number: number | null
+  row_number: number | null
+  paragraph_index: number | null
+}
+
+export interface EvaluationTestCase {
+  test_case_id: string
+  evaluation_set_id: string
+  agent_id: string
+  category: EvaluationCategory
+  question: string
+  expected_behavior: EvaluationExpectedBehavior
+  topic_id: string | null
+  expected_answer: string | null
+  expected_refusal: string | null
+  expected_evidence: EvaluationEvidence[]
+  source_document_ids: string[]
+  source_chunk_ids: string[]
+  evaluation_criteria: string[]
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD'
+  generation_method: string
+}
+
+export interface EvaluationSetSummary {
+  evaluation_set_id: string
+  agent_id: string
+  agent_version: string
+  set_version: number
+  knowledge_base_id: string
+  source_session_id: string
+  groundability_evaluation_id: string
+  generation_prompt_version: string
+  status: EvaluationSetStatus
+  total_cases: number
+  category_counts: Record<EvaluationCategory, number>
+  validation_errors: string[]
+  required_topics: EvaluationTopic[]
+  covered_topics: string[]
+  missing_topics: string[]
+  coverage_percentage: number
+  validation_status: EvaluationSetStatus
+  created_at: string
+  updated_at: string
+}
+
+export interface EvaluationSet extends EvaluationSetSummary {
+  cases: EvaluationTestCase[]
+}
+
+export type EvaluationRunStatus = 'RUNNING' | 'COMPLETED' | 'FAILED'
+export type EvaluationFailureCategory =
+  | 'ANSWER_MISMATCH'
+  | 'UNSUPPORTED_CLAIM'
+  | 'REFUSAL_MISMATCH'
+  | 'CLARIFICATION_MISMATCH'
+  | 'INVALID_CITATION'
+  | 'MISSING_EVIDENCE'
+  | 'MODEL_ERROR'
+
+export interface EvaluationCategoryScorecard {
+  total_cases: number
+  passed_cases: number
+  failed_cases: number
+  pass_rate: number
+  average_correctness: number
+  average_groundedness: number
+  average_refusal: number
+  average_citation: number
+}
+
+export interface EvaluationScorecard {
+  total_cases: number
+  evaluated_cases: number
+  not_run_cases: number
+  complete: boolean
+  passed_cases: number
+  failed_cases: number
+  pass_rate: number
+  average_correctness: number
+  average_groundedness: number
+  average_refusal: number
+  average_citation: number
+  category_performance: Record<EvaluationCategory, EvaluationCategoryScorecard>
+  failure_breakdown: Partial<Record<EvaluationFailureCategory, number>>
+}
+
+export interface EvaluationRun {
+  evaluation_run_id: string
+  evaluation_set_id: string
+  set_version: number
+  generation_prompt_version: string
+  agent_id: string
+  agent_version: string
+  knowledge_base_id: string
+  status: EvaluationRunStatus
+  scoring_method: string
+  scorecard: EvaluationScorecard | null
+  error_message: string | null
+  started_at: string
+  completed_at: string | null
+}
+
+export interface EvaluationRunSummary {
+  evaluation_run_id: string
+  evaluation_set_id: string
+  set_version: number
+  agent_id: string
+  agent_version: string
+  status: EvaluationRunStatus
+  total_cases: number
+  passed_cases: number
+  failed_cases: number
+  pass_rate: number
+  started_at: string
+  completed_at: string | null
+}
+
+export interface EvaluationCaseResult {
+  evaluation_run_id: string
+  test_case_id: string
+  category: EvaluationCategory
+  agent_id: string
+  agent_version: string
+  question: string
+  expected_answer: string | null
+  expected_refusal: string | null
+  expected_evidence_ids: string[]
+  actual_answer: string
+  expected_behavior: EvaluationExpectedBehavior
+  correctness_score: number
+  groundedness_score: number
+  refusal_score: number
+  citation_score: number
+  overall_score: number
+  passed: boolean
+  failure_category: EvaluationFailureCategory | null
+  explanation: string
+  actual_evidence_ids: string[]
+  missing_evidence_ids: string[]
+  scoring_method: string
+}
+
 export interface LLMProviderInfo {
   provider: string
   model: string
@@ -425,6 +586,48 @@ export async function updateAgentRetrievalConfig(
 
 export async function approveAgentDefinition(agentId: string): Promise<AgentDefinition> {
   const response = await api.post<AgentDefinition>(`/agents/${agentId}/approve`)
+  return response.data
+}
+
+export async function generateEvaluationSet(agentId: string): Promise<EvaluationSet> {
+  const response = await api.post<EvaluationSet>(`/agents/${agentId}/evaluation-sets`)
+  return response.data
+}
+
+export async function listEvaluationSets(agentId: string): Promise<EvaluationSetSummary[]> {
+  const response = await api.get<EvaluationSetSummary[]>(`/agents/${agentId}/evaluation-sets`)
+  return response.data
+}
+
+export async function getEvaluationSet(evaluationSetId: string): Promise<EvaluationSet> {
+  const response = await api.get<EvaluationSet>(`/evaluation-sets/${evaluationSetId}`)
+  return response.data
+}
+
+export async function startEvaluationRun(evaluationSetId: string): Promise<EvaluationRun> {
+  const response = await api.post<EvaluationRun>(`/evaluation-sets/${evaluationSetId}/runs`, undefined, {
+    timeout: 600000,
+  })
+  return response.data
+}
+
+export async function getEvaluationRun(runId: string): Promise<EvaluationRun> {
+  const response = await api.get<EvaluationRun>(`/evaluation-runs/${runId}`)
+  return response.data
+}
+
+export async function getEvaluationRunCases(runId: string): Promise<EvaluationCaseResult[]> {
+  const response = await api.get<EvaluationCaseResult[]>(`/evaluation-runs/${runId}/cases`)
+  return response.data
+}
+
+export async function getEvaluationScorecard(runId: string): Promise<EvaluationScorecard> {
+  const response = await api.get<EvaluationScorecard>(`/evaluation-runs/${runId}/scorecard`)
+  return response.data
+}
+
+export async function listEvaluationRuns(agentId: string): Promise<EvaluationRunSummary[]> {
+  const response = await api.get<EvaluationRunSummary[]>(`/agents/${agentId}/evaluation-runs`)
   return response.data
 }
 

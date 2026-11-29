@@ -88,9 +88,11 @@ def test_client(
     app.dependency_overrides[get_llm_provider] = lambda: MockLLMProvider()
     app.state.test_document_service = service
     app.state.test_settings = settings
+    app.state.test_session = test_session
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
     del app.state.test_document_service
     del app.state.test_settings
+    del app.state.test_session
     test_engine.dispose()

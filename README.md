@@ -2,7 +2,7 @@
 
 ForgeAI is an autonomous AI Agent Factory. This repository contains an independent React frontend and FastAPI backend. The document intelligence subsystem parses PDF, DOCX, TXT, and CSV files, chunks extracted text with provenance, creates embeddings, and stores them in persistent, knowledge-base-isolated Chroma collections for semantic retrieval. The intake subsystem uses a shared, provider-independent LLM interface to inspect source documents, conduct a persistent clarification interview, and save validated agent requirements.
 
-Groundability evaluation and declarative agent-definition generation are available. Agent execution, evaluation, and optimization engines remain out of scope.
+Groundability evaluation, declarative agent-definition generation, automatic evaluation-set generation, and a bounded evaluation judge are available. A general-purpose agent runtime, executable tool integrations, and optimization remain out of scope.
 
 ## Requirements
 
@@ -114,7 +114,22 @@ The document inspector includes at most the configured number of representative 
 | `PATCH` | `/agents/{agent_id}` | Save a new version with a validated `retrieval_config` change. |
 | `POST` | `/agents/{agent_id}/approve` | Persist an approved version of the definition. Approval does not deploy or execute it. |
 
-Agent definitions are strict versioned JSON stored in SQLite. Generation uses the shared configured LLM provider to order requirement IDs that the completed guard already marked supported; the server constructs prompts and capabilities from those trusted IDs and validated requirements. Only tools/integrations registered, configured, authorized, and supported by the evaluation are included. Unsupported capabilities and unresolved dependencies remain explicit. This is a declarative blueprint only: it does not implement an agent runtime, citation rendering, authentication, authorization, or employee-level access control.
+Agent definitions are strict versioned JSON stored in SQLite. Generation uses the shared configured LLM provider to order requirement IDs that the completed guard already marked supported; the server constructs prompts and capabilities from those trusted IDs and validated requirements. Only tools/integrations registered, configured, authorized, and supported by the evaluation are included. Unsupported capabilities and unresolved dependencies remain explicit. The definition is declarative; Phase 7 adds only the bounded evaluation executor documented below, not a general-purpose runtime, tool execution, authentication, authorization, employee-level access control, or citation rendering.
+
+## Evaluation sets and judge API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/agents/{agent_id}/evaluation-sets` | Generate a versioned set of evidence-linked cases from the saved agent and assigned knowledge base. |
+| `GET` | `/agents/{agent_id}/evaluation-sets` | List persisted sets and their source prompt versions. |
+| `GET` | `/evaluation-sets/{evaluation_set_id}` | Retrieve a set and its cases. |
+| `POST` | `/evaluation-sets/{evaluation_set_id}/runs` | Execute saved cases against the exact agent-definition version and assigned knowledge base, then persist a judge run. |
+| `GET` | `/evaluation-runs/{evaluation_run_id}` | Retrieve run metadata and the aggregate scorecard, when complete. |
+| `GET` | `/evaluation-runs/{evaluation_run_id}/cases` | Retrieve persisted case-level answers, scores, explanations, and evidence IDs. |
+| `GET` | `/evaluation-runs/{evaluation_run_id}/scorecard` | Retrieve the aggregate scorecard. Failed partial runs explicitly include evaluated/not-run counts; a scorecard is unavailable if no case completed. |
+| `GET` | `/agents/{agent_id}/evaluation-runs` | List historical runs for an agent. |
+
+The Evaluation Lab displays category results, quality scores, failed cases, and run history. The judge combines deterministic answer/evidence/refusal/citation checks with a blinded structured semantic assessment only when lexical answer comparison is ambiguous. Runs are append-only; each run records the agent version, set version, and knowledge-base association. A provider failure stops the run, retains completed case results, and marks any partial scorecard with `complete: false`, evaluated and not-run counts, and the failure reason. The Phase 7 evaluator does not invoke tools; configured tool metadata is treated as non-executable and external actions are not claimed. A full reusable agent runtime is still a later phase.
 
 ## Intake workflow manual check
 
