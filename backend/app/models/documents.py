@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -116,6 +116,7 @@ class AgentDefinitionRecord(Base):
         nullable=False,
     )
     definition_json: Mapped[str] = mapped_column(nullable=False)
+    is_accepted: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 
 
@@ -221,4 +222,89 @@ class EvaluationCaseResultRecord(Base):
     test_case_id: Mapped[str] = mapped_column(String(36), nullable=False)
     ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
     result_json: Mapped[str] = mapped_column(nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class OptimizationRunRecord(Base):
+    __tablename__ = "optimization_runs"
+    __table_args__ = (
+        Index("ix_optimization_run_agent_id", "agent_id"),
+        Index("ix_optimization_run_evaluation_set_id", "evaluation_set_id"),
+    )
+
+    optimization_run_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    agent_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    evaluation_set_id: Mapped[str] = mapped_column(
+        ForeignKey("evaluation_sets.evaluation_set_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    baseline_evaluation_run_id: Mapped[str | None] = mapped_column(
+        ForeignKey("evaluation_runs.evaluation_run_id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    original_agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    accepted_agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    max_iterations: Mapped[int] = mapped_column(Integer, default=3, nullable=False)
+    iterations_completed: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    initial_scorecard_json: Mapped[str | None] = mapped_column(nullable=True)
+    final_scorecard_json: Mapped[str | None] = mapped_column(nullable=True)
+    stop_reason: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class OptimizationIterationRecord(Base):
+    __tablename__ = "optimization_iterations"
+    __table_args__ = (
+        UniqueConstraint("optimization_run_id", "iteration_number", name="uq_optimization_iteration_number"),
+        Index("ix_optimization_iteration_run_id", "optimization_run_id"),
+    )
+
+    iteration_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    optimization_run_id: Mapped[str] = mapped_column(
+        ForeignKey("optimization_runs.optimization_run_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    agent_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    iteration_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    original_agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    candidate_agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    baseline_evaluation_run_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    candidate_evaluation_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    diagnosis_json: Mapped[str] = mapped_column(nullable=False)
+    proposed_changes_json: Mapped[str] = mapped_column(nullable=False)
+    before_scorecard_json: Mapped[str] = mapped_column(nullable=False)
+    after_scorecard_json: Mapped[str | None] = mapped_column(nullable=True)
+    decision: Mapped[str] = mapped_column(String(16), nullable=False)
+    rejection_reason: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    decision_reasoning: Mapped[str] = mapped_column(String(2000), nullable=False)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AgentExecutionRecord(Base):
+    __tablename__ = "agent_executions"
+    __table_args__ = (
+        Index("ix_agent_execution_agent_id", "agent_id"),
+    )
+
+    execution_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    agent_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    agent_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    knowledge_base_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    query: Mapped[str] = mapped_column(String(4000), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    refused: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    refusal_reason: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    answer: Mapped[str] = mapped_column(nullable=False, default="")
+    citations_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    evidence_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    tool_executions_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    contract_valid: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    contract_violations_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    unavailable_capabilities_json: Mapped[str] = mapped_column(nullable=False, default="[]")
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)

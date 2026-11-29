@@ -1,5 +1,6 @@
 from app.models.documents import (
     AgentDefinitionRecord,
+    AgentExecutionRecord,
     DocumentRecord,
     EvaluationCaseResultRecord,
     EvaluationRunRecord,
@@ -8,10 +9,13 @@ from app.models.documents import (
     GroundabilityEvaluation,
     IntakeSession,
     KnowledgeBase,
+    OptimizationIterationRecord,
+    OptimizationRunRecord,
 )
 
 __all__ = [
     "AgentDefinitionRecord",
+    "AgentExecutionRecord",
     "DocumentRecord",
     "EvaluationCaseResultRecord",
     "EvaluationRunRecord",
@@ -20,4 +24,6 @@ __all__ = [
     "GroundabilityEvaluation",
     "IntakeSession",
     "KnowledgeBase",
+    "OptimizationIterationRecord",
+    "OptimizationRunRecord",
 ]

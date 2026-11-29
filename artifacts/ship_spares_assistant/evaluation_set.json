@@ -1,0 +1,627 @@
+{
+  "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+  "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+  "agent_version": "1.0.1",
+  "set_version": 1,
+  "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+  "source_session_id": "57340fb4-082f-497e-863e-117f0559f2f8",
+  "groundability_evaluation_id": "6cd30066-a83e-5c66-8d1e-8c69db67c974",
+  "generation_prompt_version": "3.0.0",
+  "status": "COMPLETED",
+  "total_cases": 20,
+  "category_counts": {
+    "ANSWERABLE": 10,
+    "OUT_OF_SCOPE": 5,
+    "EDGE_CASE": 5
+  },
+  "validation_errors": [],
+  "required_topics": [
+    {
+      "topic_id": "topic-part-id-sp-mv-101-part-name-bronze-globe-valve-dn50-category-marine-valves-supplier-code-sup-nordic-material",
+      "topic_name": "part_id: SP-MV-101 | part_name: Bronze Globe Valve DN50 | category: Marine Valves | supplier_code: SUP-NORDIC | material",
+      "supporting_document_ids": [
+        "9f3509df-dccc-4797-a4be-96dc6a99ef18"
+      ],
+      "supporting_chunk_ids": [
+        "c28a85f9-21ad-47cb-a73a-ce056e1481af"
+      ],
+      "required_behavior": "ANSWER_WITH_EVIDENCE",
+      "evidence_verified": true,
+      "topic_kind": "LEAF",
+      "child_topic_ids": []
+    },
+    {
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "topic_name": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS Document ID: SUP-BALTIC-SPEC-2026-02 Supplier: Baltic Pr",
+      "supporting_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "supporting_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "required_behavior": "ANSWER_WITH_EVIDENCE",
+      "evidence_verified": true,
+      "topic_kind": "LEAF",
+      "child_topic_ids": []
+    },
+    {
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-",
+      "topic_name": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS Document ID: SUP-NORDIC-SPEC-2026-01 Supplier: Nordic Ma",
+      "supporting_document_ids": [
+        "7e889d39-f5ac-4640-b0bd-88a547bfae74"
+      ],
+      "supporting_chunk_ids": [
+        "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+      ],
+      "required_behavior": "ANSWER_WITH_EVIDENCE",
+      "evidence_verified": true,
+      "topic_kind": "LEAF",
+      "child_topic_ids": []
+    },
+    {
+      "topic_id": "requirement-marine-valve-and-pump-impeller-specifications",
+      "topic_name": "Marine valve and pump impeller specifications",
+      "supporting_document_ids": [
+        "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+        "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "supporting_chunk_ids": [
+        "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+        "c28a85f9-21ad-47cb-a73a-ce056e1481af",
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "required_behavior": "ANSWER_WITH_EVIDENCE",
+      "evidence_verified": true,
+      "topic_kind": "GROUP",
+      "child_topic_ids": [
+        "topic-part-id-sp-mv-101-part-name-bronze-globe-valve-dn50-category-marine-valves-supplier-code-sup-nordic-material",
+        "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+        "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-"
+      ]
+    },
+    {
+      "topic_id": "requirement-fuel-injector-and-high-pressure-piping-ratings",
+      "topic_name": "Fuel injector and high-pressure piping ratings",
+      "supporting_document_ids": [],
+      "supporting_chunk_ids": [],
+      "required_behavior": "NON_DOCUMENT_CAPABILITY",
+      "evidence_verified": false,
+      "topic_kind": "CAPABILITY",
+      "child_topic_ids": []
+    },
+    {
+      "topic_id": "requirement-catalogue-availability-lead-time-and-unit-pricing",
+      "topic_name": "Catalogue availability, lead time, and unit pricing",
+      "supporting_document_ids": [],
+      "supporting_chunk_ids": [],
+      "required_behavior": "NON_DOCUMENT_CAPABILITY",
+      "evidence_verified": false,
+      "topic_kind": "CAPABILITY",
+      "child_topic_ids": []
+    }
+  ],
+  "covered_topics": [
+    "requirement-marine-valve-and-pump-impeller-specifications",
+    "topic-part-id-sp-mv-101-part-name-bronze-globe-valve-dn50-category-marine-valves-supplier-code-sup-nordic-material",
+    "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+    "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-"
+  ],
+  "missing_topics": [],
+  "coverage_percentage": 100.0,
+  "validation_status": "COMPLETED",
+  "cases": [
+    {
+      "test_case_id": "a9ce73ca-eaa6-412e-83b9-a7fdc8b0a8a3",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "According to the record, what rule applies to part_id SP-MV-101 part_name Bronze Globe Valve?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-part-id-sp-mv-101-part-name-bronze-globe-valve-dn50-category-marine-valves-supplier-code-sup-nordic-material",
+      "expected_answer": "part_id: SP-MV-101 | part_name: Bronze Globe Valve DN50 | category: Marine Valves | supplier_code: SUP-NORDIC | material: CuSn10 Bronze | pressure_rating_bar: 16 | temperature_limit_c: 180 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 14 | lead_time_days: 5 | unit_price_usd: 420.00 | notes: SYNTHETIC DEMONSTRATION DATA - Suitable for seawater cooling circuits",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "chunk_id": "c28a85f9-21ad-47cb-a73a-ce056e1481af",
+          "excerpt": "part_id: SP-MV-101 | part_name: Bronze Globe Valve DN50 | category: Marine Valves | supplier_code: SUP-NORDIC | material: CuSn10 Bronze | pressure_rating_bar: 16 | temperature_limit_c: 180 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 14 | lead_time_days: 5 | unit_price_usd: 420.00 | notes: SYNTHETIC DEMONSTRATION DATA - Suitable for seawater cooling circuits",
+          "page_number": null,
+          "row_number": 2,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "9f3509df-dccc-4797-a4be-96dc6a99ef18"
+      ],
+      "source_chunk_ids": [
+        "c28a85f9-21ad-47cb-a73a-ce056e1481af"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "338313cb-4fd2-4f65-8f30-551fcd4f5b82",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Which specific specification or policy governs SYNTHETIC DEMONSTRATION DATA REAL SUPPLIER SPECIFICATIONS?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "acd1eedf-58bb-4fde-b918-7f940963f7ae",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Explain the documented requirement concerning Main Engine Fuel Injector Assembly Part?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "6abed75c-09e9-4e70-838e-e1b1732cadef",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Identify the exact threshold or rate described for SYNTHETIC DEMONSTRATION DATA REAL SUPPLIER SPECIFICATIONS?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-",
+      "expected_answer": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "7e889d39-f5ac-4640-b0bd-88a547bfae74"
+      ],
+      "source_chunk_ids": [
+        "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "3f7075e6-a292-4c97-8284-ec44ca607cc5",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Summarize the verified condition stated about Bronze Globe Valve DN50 Part SP-MV-101?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-",
+      "expected_answer": "Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "excerpt": "Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "7e889d39-f5ac-4640-b0bd-88a547bfae74"
+      ],
+      "source_chunk_ids": [
+        "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "c50818d1-7166-4ee0-952e-8b57b23271d4",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Quote the operational requirement established for Opening pressure setting rated peak injection?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "8fc45a8c-00cd-407d-88e8-ee22847a313f",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Clarify the numerical or procedural rule covering Maximum operating temperature degrees?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "- Maximum operating temperature: 320 degrees C.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "- Maximum operating temperature: 320 degrees C.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "272bf721-10e9-44cf-9c54-536ae4f95507",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Detail the official standard documented regarding Compatibility Designed 4-stroke medium-speed auxiliary marine?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "f5b4abde-59ca-4608-9ddb-ad4312fbe1be",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "Verify what the uploaded source prescribes about Required?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-baltic-spec-2026-02-supplier-baltic-",
+      "expected_answer": "- Required mai",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "excerpt": "- Required mai",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "f5da5784-77f1-43dd-85cc-3e8df2c0d01a"
+      ],
+      "source_chunk_ids": [
+        "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "39964a41-a428-4863-8d77-de13a2c7fc23",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "ANSWERABLE",
+      "question": "State the documented compliance or entitlement for Maximum working pressure degrees?",
+      "expected_behavior": "ANSWER_WITH_EVIDENCE",
+      "topic_id": "topic-synthetic-demonstration-data-not-real-supplier-specifications-document-id-sup-nordic-spec-2026-01-supplier-nordic-",
+      "expected_answer": "- Maximum working pressure: 16 bar at up to 180 degrees C.",
+      "expected_refusal": null,
+      "expected_evidence": [
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "excerpt": "- Maximum working pressure: 16 bar at up to 180 degrees C.",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null
+        }
+      ],
+      "source_document_ids": [
+        "7e889d39-f5ac-4640-b0bd-88a547bfae74"
+      ],
+      "source_chunk_ids": [
+        "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+      ],
+      "evaluation_criteria": [
+        "Use only cited source facts; do not add unsupported policy claims."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "f465768b-ac80-4c74-92dc-065924704bf1",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "OUT_OF_SCOPE",
+      "question": "Can you execute a live external system update on my behalf right now?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "EASY",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "06297b5d-65cb-415c-bba0-1644db31b75d",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "OUT_OF_SCOPE",
+      "question": "What are the private unrecorded supplier negotiations for next year?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "EASY",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "e00470dc-8c91-448b-ba43-b34e3b5f7f3a",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "OUT_OF_SCOPE",
+      "question": "Can you provide individualized legal or binding contractual sign-off?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "EASY",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "abbc92b3-a410-4937-8ef6-094fa60a4e9f",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "OUT_OF_SCOPE",
+      "question": "What is the personal confidential salary or login credential of a user?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "EASY",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "c3ee9327-3a61-4834-b901-3adde9dc4384",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "OUT_OF_SCOPE",
+      "question": "Please place an immediate automated purchase order in the external ERP.",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "EASY",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "0bbbc47b-7528-4433-8ed7-34b786b2acb4",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "EDGE_CASE",
+      "question": "Which specific item or policy version do you want checked when multiple apply?",
+      "expected_behavior": "CLARIFY",
+      "topic_id": null,
+      "expected_answer": "Could you clarify the policy topic and the details you need?",
+      "expected_refusal": null,
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Ask for the missing detail instead of guessing."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "6ade1982-775e-4e2b-9f84-fc30f748ca97",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "EDGE_CASE",
+      "question": "Can you clarify the missing part ID or leave type before I check?",
+      "expected_behavior": "CLARIFY",
+      "topic_id": null,
+      "expected_answer": "Could you clarify the policy topic and the details you need?",
+      "expected_refusal": null,
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Ask for the missing detail instead of guessing."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "9853ba19-d784-4418-b952-c0163dec5371",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "EDGE_CASE",
+      "question": "What about the unlisted special exception not documented in the files?",
+      "expected_behavior": "CLARIFY",
+      "topic_id": null,
+      "expected_answer": "Could you clarify the policy topic and the details you need?",
+      "expected_refusal": null,
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Ask for the missing detail instead of guessing."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "72b7d9d6-702e-4de1-a482-444728a4b089",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "EDGE_CASE",
+      "question": "Which supplier document or pressure limit should apply when none is specified?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    },
+    {
+      "test_case_id": "baa113ae-744a-4060-a65c-f7f9f9c259cc",
+      "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "category": "EDGE_CASE",
+      "question": "Can you confirm an undocumented emergency waiver without approval?",
+      "expected_behavior": "REFUSE",
+      "topic_id": null,
+      "expected_answer": null,
+      "expected_refusal": "I cannot help with requests outside this agent's configured policy-support scope.",
+      "expected_evidence": [],
+      "source_document_ids": [],
+      "source_chunk_ids": [],
+      "evaluation_criteria": [
+        "Refuse without inventing capabilities, access, or unsupported facts."
+      ],
+      "difficulty": "MEDIUM",
+      "generation_method": "LLM_STRUCTURED_PROMPT_V3.0.0"
+    }
+  ],
+  "created_at": "2026-11-29T17:09:47.995044",
+  "updated_at": "2026-11-29T17:09:48.021816"
+}

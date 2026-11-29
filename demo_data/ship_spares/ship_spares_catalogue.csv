@@ -1,0 +1,7 @@
+part_id,part_name,category,supplier_code,material,pressure_rating_bar,temperature_limit_c,catalogue_stock_status,catalogue_stock_qty,lead_time_days,unit_price_usd,notes
+SP-MV-101,Bronze Globe Valve DN50,Marine Valves,SUP-NORDIC,CuSn10 Bronze,16,180,IN_STOCK,14,5,420.00,SYNTHETIC DEMONSTRATION DATA - Suitable for seawater cooling circuits
+SP-MV-102,Stainless Gate Valve DN80,Marine Valves,SUP-NORDIC,AISI 316L,25,240,LOW_STOCK,2,14,890.00,SYNTHETIC DEMONSTRATION DATA - High-pressure ballast and bilge isolation
+SP-FI-204,Main Engine Fuel Injector Assembly,Fuel Injection,SUP-BALTIC,Hardened Alloy Steel,1600,320,IN_STOCK,6,7,1450.00,SYNTHETIC DEMONSTRATION DATA - Calibrated for 4-stroke medium-speed auxiliary engines
+SP-FI-205,High-Pressure Fuel Delivery Pipe 450mm,Fuel Injection,SUP-BALTIC,Seamless Steel DIN 2391,1800,300,BACKORDER,0,21,310.00,SYNTHETIC DEMONSTRATION DATA - Double-wall shielded pipe with leak-alarm collar
+SP-PM-301,Centrifugal Sea Water Pump Impeller,Pumps,SUP-NORDIC,NiAlBronze,10,95,IN_STOCK,9,6,640.00,SYNTHETIC DEMONSTRATION DATA - Balanced to ISO 1940 G6.3
+SP-GS-401,Spiral Wound Flange Gasket DN80,Seals and Gaskets,SUP-BALTIC,316L / Graphite,40,450,IN_STOCK,48,3,38.50,SYNTHETIC DEMONSTRATION DATA - ASME B16.20 compatible

@@ -1,0 +1,191 @@
+{
+  "session_id": "331b8d8c-5566-4cc0-bfb3-567c14f1ee53",
+  "build_id": "98d34e1c-0569-436a-aa17-6a4e1289eabe",
+  "knowledge_base_id": "cb261208-68e9-4c59-8919-ebc595ee0c6c",
+  "original_brief": "Build an HR assistant that helps employees answer questions about leave, attendance, expenses, and reimbursement using the uploaded HR policies. It should cite sources, avoid legal advice, and protect confidential employee information.",
+  "status": "COMPLETED",
+  "questions_asked": 5,
+  "created_at": "2026-11-28 06:26:02.906675",
+  "updated_at": "2026-11-28 06:44:26.733569",
+  "requirements": {
+    "agent_name": "HR Policy Assistant",
+    "agent_description": "An assistant that answers employee questions about leave, attendance, expenses, and reimbursement using the uploaded HR policy documents, providing concise, user\u2011friendly responses with inline citations while avoiding legal advice and protecting confidential information.",
+    "business_objective": "Help employees obtain accurate HR policy guidance on leave, attendance, expense claims and reimbursements, citing sources, avoiding legal advice, and safeguarding confidential employee information.",
+    "target_audience": [
+      "Employees of the organization seeking HR policy guidance"
+    ],
+    "tone_and_personality": "Professional, friendly, concise, and supportive.",
+    "scope": [
+      "Answer general employee questions about leave, attendance, expenses, and reimbursement using uploaded HR policies.",
+      "Cite policy sources inline with document name and page number when available.",
+      "Refuse individualized legal advice and direct sensitive or unsupported requests to HR.",
+      "Protect employee-specific payroll, contact, health, and disciplinary information; do not access or disclose individual records.",
+      "Request submission is conditional on future approved tools or integrations; without them, provide guidance only.",
+      "Company SSO is required before production; authentication implementation is outside this build."
+    ],
+    "must_answer_topics": [
+      "General leave and attendance policy information covered by the uploaded documents",
+      "General expense and reimbursement policy information covered by the uploaded documents",
+      "Source citations with document name and page number when available"
+    ],
+    "must_refuse_topics": [
+      "Individualized legal advice",
+      "Requests for or disclosure of employee-specific payroll, contact, health, or disciplinary information",
+      "Sensitive or unsupported requests requiring individual records or information beyond the uploaded policies"
+    ],
+    "grounding_policy": {
+      "instructions": "Use only relevant information in the uploaded HR policies. Cite sources using the document name and page number when available. If a policy does not address the question, say so and direct the employee to HR. Never access, infer, or disclose individual employee records.",
+      "require_citations": true,
+      "say_when_unknown": true
+    },
+    "citation_policy": {
+      "format": "Inline document name, with page number when available.",
+      "cite_document_name": true,
+      "cite_page_or_row_when_available": true
+    },
+    "expected_output_format": "Plain\u2011text response with inline citations (e.g., [DocumentName, p.\u202fX]).",
+    "required_capabilities": [
+      "Cite specific policy documents and sections in responses",
+      "Understand and reference uploaded policy documents",
+      "Detect and refuse requests for legal advice",
+      "Redact or avoid disclosing confidential employee information"
+    ],
+    "user_requested_capabilities": [
+      "Cite specific policy documents and sections in responses",
+      "Understand and reference uploaded policy documents",
+      "Detect and refuse requests for legal advice",
+      "Redact or avoid disclosing confidential employee information"
+    ],
+    "document_supported_information": [
+      {
+        "document_id": "b03f78c1-c598-49c7-b9ac-ccf869911035",
+        "document_name": "03_Expenses_and_Reimbursement_Policy.pdf",
+        "supported_information": [
+          "Employees may request reimbursement for reasonable, necessary expenses incurred for approved business purposes.",
+          "Claims must be submitted through the Finance expense portal within 30 calendar days of the expense date."
+        ],
+        "evidence_chunk_ids": [
+          "09bd0b30-fa2e-4939-81fa-44b0db1f28fd"
+        ]
+      },
+      {
+        "document_id": "b03f78c1-c598-49c7-b9ac-ccf869911035",
+        "document_name": "03_Expenses_and_Reimbursement_Policy.pdf",
+        "supported_information": [
+          "Complete approved claims are normally reimbursed in the next regular monthly payment cycle.",
+          "Personal purchases, traffic fines, alcohol, entertainment without documented business approval, and expenses without adequate supporting evidence are not reimbursable.",
+          "Any applicable limits must be confirmed in the employee's approved travel authorization or the current Finance rate schedule."
+        ],
+        "evidence_chunk_ids": [
+          "10378f2f-a8d1-41a9-aa0d-904817c108ee"
+        ]
+      },
+      {
+        "document_id": "b03f78c1-c598-49c7-b9ac-ccf869911035",
+        "document_name": "03_Expenses_and_Reimbursement_Policy.pdf",
+        "supported_information": [
+          "This policy does not address whether employees may submit, approve, or receive reimbursement while on annual, sick, maternity, or other leave."
+        ],
+        "evidence_chunk_ids": [
+          "af910078-8f8b-466e-9698-38f3197adaed"
+        ]
+      },
+      {
+        "document_id": "6cea98fb-1714-4c34-bb7d-bd86040d0134",
+        "document_name": "02_Leave_and_Attendance_Policy.pdf",
+        "supported_information": [
+          "Regular full-time employees are eligible for 18 working days of annual leave per calendar year.",
+          "Annual leave is credited monthly at 1.5 days.",
+          "Unused annual leave may be carried forward up to a maximum balance of six working days into the next calendar year."
+        ],
+        "evidence_chunk_ids": [
+          "66a0dae9-9c42-48e4-be4d-48a184fa84f0"
+        ]
+      },
+      {
+        "document_id": "6cea98fb-1714-4c34-bb7d-bd86040d0134",
+        "document_name": "02_Leave_and_Attendance_Policy.pdf",
+        "supported_information": [
+          "Regular full-time employees are eligible for 10 working days of sick leave per calendar year.",
+          "For an absence of more than two consecutive working days, the employee must submit a medical certificate to HR.",
+          "Employees should submit planned annual leave requests through the HR portal at least five working days before the first day of leave."
+        ],
+        "evidence_chunk_ids": [
+          "cce48ead-7aa4-4e7e-99ce-fb9c873d872d"
+        ]
+      },
+      {
+        "document_id": "6cea98fb-1714-4c34-bb7d-bd86040d0134",
+        "document_name": "02_Leave_and_Attendance_Policy.pdf",
+        "supported_information": [
+          "This policy does not define maternity leave, paternity leave, adoption leave, or other statutory parental entitlements.",
+          "This document does not state whether reimbursement claims can be submitted or processed during any particular leave category."
+        ],
+        "evidence_chunk_ids": [
+          "258ecd0c-3454-45cc-9c17-593e616637f2"
+        ]
+      },
+      {
+        "document_id": "355d8715-474d-4571-b288-bbf09211b67e",
+        "document_name": "01_Employee_Handbook.pdf",
+        "supported_information": [
+          "The standard work week is Monday through Friday.",
+          "Standard office hours are 9:30 a.m. to 6:00 p.m., with a one-hour lunch break."
+        ],
+        "evidence_chunk_ids": [
+          "12612b7f-0b28-47ef-ab16-8e99282d16f2"
+        ]
+      },
+      {
+        "document_id": "355d8715-474d-4571-b288-bbf09211b67e",
+        "document_name": "01_Employee_Handbook.pdf",
+        "supported_information": [
+          "Public holidays are published in an annual holiday calendar.",
+          "Harassment, discrimination, bullying, retaliation, and threats are prohibited.",
+          "Human Resources owns this handbook."
+        ],
+        "evidence_chunk_ids": [
+          "b1479e51-541c-4672-9820-a1bcb9bb7c2d"
+        ]
+      },
+      {
+        "document_id": "355d8715-474d-4571-b288-bbf09211b67e",
+        "document_name": "01_Employee_Handbook.pdf",
+        "supported_information": [
+          "This handbook does not specify salary revision percentages, individual salary decisions, investment or tax advice, medical diagnoses, or detailed terms of any insurance policy."
+        ],
+        "evidence_chunk_ids": [
+          "d2ba896a-85bf-41c9-915c-44ebb6198a48"
+        ]
+      }
+    ],
+    "required_tools": [],
+    "document_sources": [
+      {
+        "document_id": "b03f78c1-c598-49c7-b9ac-ccf869911035",
+        "document_name": "03_Expenses_and_Reimbursement_Policy.pdf",
+        "file_type": "pdf"
+      },
+      {
+        "document_id": "6cea98fb-1714-4c34-bb7d-bd86040d0134",
+        "document_name": "02_Leave_and_Attendance_Policy.pdf",
+        "file_type": "pdf"
+      },
+      {
+        "document_id": "355d8715-474d-4571-b288-bbf09211b67e",
+        "document_name": "01_Employee_Handbook.pdf",
+        "file_type": "pdf"
+      }
+    ],
+    "assumptions": [
+      "The assistant has access only to uploaded policy documents, not employee-specific records or HR systems.",
+      "Responses are limited to information supported by the uploaded policies."
+    ],
+    "unverified_assumptions": [],
+    "unresolved_questions": [
+      "Which approved tools or integrations, if any, will be added to support request submission?",
+      "What exact retention period and approved policy reference apply to conversation transcripts?",
+      "Which company SSO provider and deployment configuration will be used before production?"
+    ]
+  }
+}

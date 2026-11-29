@@ -534,7 +534,12 @@ class EvaluationJudgeService:
             completed_at=record.completed_at,
         )
 
-    def run(self, db: Session, evaluation_set_id: str) -> EvaluationRunResponse:
+    def run(
+        self,
+        db: Session,
+        evaluation_set_id: str,
+        agent_version: str | None = None,
+    ) -> EvaluationRunResponse:
         normalized_set_id = self._normalize_id(evaluation_set_id, "evaluation_set_id")
         evaluation_set = db.get(EvaluationSetRecord, normalized_set_id)
         if evaluation_set is None:
@@ -545,11 +550,12 @@ class EvaluationJudgeService:
                 "The evaluation set must be completed or explicitly incomplete before it can be judged.",
                 409,
             )
+        target_version = agent_version or evaluation_set.agent_version
         agent_record = db.scalar(
             select(AgentDefinitionRecord)
             .where(
                 AgentDefinitionRecord.agent_id == evaluation_set.agent_id,
-                AgentDefinitionRecord.version == evaluation_set.agent_version,
+                AgentDefinitionRecord.version == target_version,
             )
             .order_by(desc(AgentDefinitionRecord.created_at), desc(AgentDefinitionRecord.record_id))
             .limit(1)
@@ -570,7 +576,7 @@ class EvaluationJudgeService:
             ) from exc
         if (
             definition.agent_id != evaluation_set.agent_id
-            or definition.version != evaluation_set.agent_version
+            or definition.version != target_version
             or definition.knowledge_base_id != evaluation_set.knowledge_base_id
         ):
             raise EvaluationRunError(

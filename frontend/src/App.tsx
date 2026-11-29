@@ -6,12 +6,12 @@ import { Topbar } from './components/Topbar'
 import { Overview } from './pages/Overview'
 import { NewBuild } from './pages/NewBuild'
 import { EvaluationLab } from './pages/EvaluationLab'
+import { OptimizationHistory } from './pages/OptimizationHistory'
+import { Playground } from './pages/Playground'
 
 const pages = [
   { path: '/factory-floor', title: 'Factory Floor', description: 'Build activity and agent runs will be available here when the factory is connected.' },
   { path: '/agent-blueprint', title: 'Agent Blueprint', description: 'Your agent designs and workflow blueprints will live here.' },
-  { path: '/optimization-history', title: 'Optimization History', description: 'Optimization runs will be recorded here after they are available.' },
-  { path: '/playground', title: 'Playground', description: 'A space to interact with your agents will be available here.' },
 ]
 
 function App() {
@@ -34,6 +34,8 @@ function App() {
             <Route path="/" element={<Overview />} />
             <Route path="/new-build" element={<NewBuild />} />
             <Route path="/evaluation-lab" element={<EvaluationLab />} />
+            <Route path="/optimization-history" element={<OptimizationHistory />} />
+            <Route path="/playground" element={<Playground />} />
             {pages.map((page) => (
               <Route
                 key={page.path}

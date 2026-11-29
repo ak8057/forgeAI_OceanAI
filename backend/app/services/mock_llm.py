@@ -127,6 +127,20 @@ class MockLLMProvider(LLMProvider):
         elif response_format and response_format.get("json_schema"):
             format_name = response_format["json_schema"].get("name", "")
             content = self._default_response(format_name, user_prompt)
+        elif "RUNTIME_REQUEST_JSON:\n" in user_prompt:
+            marker = "RUNTIME_REQUEST_JSON:\n"
+            raw = user_prompt.split(marker, 1)[1].lstrip()
+            try:
+                req = json.loads(raw)
+            except json.JSONDecodeError:
+                req = {}
+            passages = req.get("retrieved_passages") or []
+            if passages:
+                top = passages[0]
+                snippet = top["text"].strip().splitlines()[0][:240]
+                content = f"{snippet} [[doc={top['document_id']};chunk={top['chunk_id']}]]"
+            else:
+                content = "I cannot answer because the assigned sources do not establish that."
         else:
             content = "READY"
         return LLMResult(

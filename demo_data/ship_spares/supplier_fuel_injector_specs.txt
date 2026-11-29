@@ -1,0 +1,25 @@
+SYNTHETIC DEMONSTRATION DATA — NOT REAL SUPPLIER SPECIFICATIONS
+Document ID: SUP-BALTIC-SPEC-2026-02
+Supplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)
+Scope: Fuel Injection Assemblies and High-Temperature Gaskets
+
+1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)
+- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.
+- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.
+- Maximum operating temperature: 320 degrees C.
+- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.
+- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.
+
+2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)
+- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.
+- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.
+- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.
+- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.
+
+3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)
+- Construction: AISI 316L inner/outer ring with flexible graphite filler.
+- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.
+- Standard compatibility: ASME B16.20 / EN 1514-2.
+
+4. Excluded Information
+- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials.

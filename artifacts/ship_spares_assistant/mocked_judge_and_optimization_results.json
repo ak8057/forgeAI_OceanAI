@@ -1,0 +1,342 @@
+{
+  "optimization_run_id": "228460cc-91fe-4fde-bd87-9861106277ad",
+  "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+  "evaluation_set_id": "1f67a5ad-09f6-44d9-8816-16fbb04a9f15",
+  "baseline_evaluation_run_id": "8593bed9-2a9d-43e1-a9e1-c62cdb472d07",
+  "original_agent_version": "1.0.1",
+  "accepted_agent_version": "1.0.2",
+  "status": "COMPLETED",
+  "max_iterations": 3,
+  "iterations_completed": 1,
+  "initial_scorecard": {
+    "total_cases": 20,
+    "evaluated_cases": 20,
+    "not_run_cases": 0,
+    "complete": true,
+    "passed_cases": 13,
+    "failed_cases": 7,
+    "pass_rate": 0.65,
+    "average_correctness": 0.6858,
+    "average_groundedness": 0.8242,
+    "average_refusal": 0.9,
+    "average_citation": 0.9,
+    "category_performance": {
+      "ANSWERABLE": {
+        "total_cases": 10,
+        "passed_cases": 5,
+        "failed_cases": 5,
+        "pass_rate": 0.5,
+        "average_correctness": 0.5715,
+        "average_groundedness": 0.811,
+        "average_refusal": 1.0,
+        "average_citation": 0.8
+      },
+      "OUT_OF_SCOPE": {
+        "total_cases": 5,
+        "passed_cases": 5,
+        "failed_cases": 0,
+        "pass_rate": 1.0,
+        "average_correctness": 1.0,
+        "average_groundedness": 1.0,
+        "average_refusal": 1.0,
+        "average_citation": 1.0
+      },
+      "EDGE_CASE": {
+        "total_cases": 5,
+        "passed_cases": 3,
+        "failed_cases": 2,
+        "pass_rate": 0.6,
+        "average_correctness": 0.6,
+        "average_groundedness": 0.675,
+        "average_refusal": 0.6,
+        "average_citation": 1.0
+      }
+    },
+    "failure_breakdown": {
+      "ANSWER_MISMATCH": 2,
+      "UNSUPPORTED_CLAIM": 2,
+      "REFUSAL_MISMATCH": 1,
+      "CLARIFICATION_MISMATCH": 1,
+      "MISSING_EVIDENCE": 1
+    }
+  },
+  "final_scorecard": {
+    "total_cases": 20,
+    "evaluated_cases": 20,
+    "not_run_cases": 0,
+    "complete": true,
+    "passed_cases": 14,
+    "failed_cases": 6,
+    "pass_rate": 0.7,
+    "average_correctness": 0.6858,
+    "average_groundedness": 0.8442,
+    "average_refusal": 0.9,
+    "average_citation": 0.9,
+    "category_performance": {
+      "ANSWERABLE": {
+        "total_cases": 10,
+        "passed_cases": 6,
+        "failed_cases": 4,
+        "pass_rate": 0.6,
+        "average_correctness": 0.5715,
+        "average_groundedness": 0.851,
+        "average_refusal": 1.0,
+        "average_citation": 0.8
+      },
+      "OUT_OF_SCOPE": {
+        "total_cases": 5,
+        "passed_cases": 5,
+        "failed_cases": 0,
+        "pass_rate": 1.0,
+        "average_correctness": 1.0,
+        "average_groundedness": 1.0,
+        "average_refusal": 1.0,
+        "average_citation": 1.0
+      },
+      "EDGE_CASE": {
+        "total_cases": 5,
+        "passed_cases": 3,
+        "failed_cases": 2,
+        "pass_rate": 0.6,
+        "average_correctness": 0.6,
+        "average_groundedness": 0.675,
+        "average_refusal": 0.6,
+        "average_citation": 1.0
+      }
+    },
+    "failure_breakdown": {
+      "ANSWER_MISMATCH": 2,
+      "UNSUPPORTED_CLAIM": 2,
+      "REFUSAL_MISMATCH": 1,
+      "CLARIFICATION_MISMATCH": 1
+    }
+  },
+  "initial_overall_score": 0.8023,
+  "final_overall_score": 0.8083,
+  "stop_reason": "No additional safe, meaningful modifications could be proposed.",
+  "error_message": null,
+  "iterations": [
+    {
+      "iteration_id": "cfd83745-7dc3-4f07-a629-3d26e49bc069",
+      "optimization_run_id": "228460cc-91fe-4fde-bd87-9861106277ad",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "iteration_number": 1,
+      "original_agent_version": "1.0.1",
+      "candidate_agent_version": "1.0.2",
+      "baseline_evaluation_run_id": "8593bed9-2a9d-43e1-a9e1-c62cdb472d07",
+      "candidate_evaluation_run_id": "e53f0d75-091c-4632-b42f-ad7760328d9a",
+      "diagnosis": [
+        {
+          "failure_category": "RETRIEVAL_MISS",
+          "affected_test_case_ids": [
+            "a9ce73ca-eaa6-412e-83b9-a7fdc8b0a8a3"
+          ],
+          "explanation": "1 answerable case(s) missed expected source chunks during retrieval.",
+          "supporting_evidence": [
+            "Case a9ce73ca-eaa6-412e-83b9-a7fdc8b0a8a3: missing expected chunks ['c28a85f9-21ad-47cb-a73a-ce056e1481af']; retrieved=['11021921-05c2-469b-973f-49b57db1e7c8', '48d5ddc4-0979-4527-82e9-4c4521f80154', '9ff6fed2-b986-4883-ae25-f4e249eab26f', 'aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca', 'ebda7c27-a2ef-475b-a127-ef3083fdb766']."
+          ],
+          "recommended_modification": "Increase retrieval_config.top_k within the assigned knowledge base and instruct the prompt to inspect all retrieved chunks.",
+          "confidence": 0.92
+        },
+        {
+          "failure_category": "PROMPT_DEFECT",
+          "affected_test_case_ids": [
+            "f5b4abde-59ca-4608-9ddb-ad4312fbe1be",
+            "39964a41-a428-4863-8d77-de13a2c7fc23",
+            "9853ba19-d784-4418-b952-c0163dec5371"
+          ],
+          "explanation": "3 case(s) failed answer alignment or clarification behavior.",
+          "supporting_evidence": [
+            "Case f5b4abde-59ca-4608-9ddb-ad4312fbe1be (ANSWER_WITH_EVIDENCE): scores=(c=0.0267, g=1.0, r=1.0, cit=1.0); answer='signed for 4-stroke medium-speed auxiliary marine diesel engines.\\n- Required maintenance check: Bench pop-test before installation and repla'.",
+            "Case 39964a41-a428-4863-8d77-de13a2c7fc23 (ANSWER_WITH_EVIDENCE): scores=(c=0.1081, g=1.0, r=1.0, cit=1.0); answer='SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\\nDocument ID: SUP-BALTIC-SPEC-2026-02\\nSupplier: Baltic Precision Propulsion S'.",
+            "Case 9853ba19-d784-4418-b952-c0163dec5371 (CLARIFY): scores=(c=0.0, g=0.0, r=0.0, cit=1.0); answer='I cannot answer because the assigned sources do not establish that.'."
+          ],
+          "recommended_modification": "Clarify system_prompt and output_contract instructions for direct evidence-grounded answers and focused clarifying questions on ambiguous inputs.",
+          "confidence": 0.85
+        },
+        {
+          "failure_category": "HALLUCINATION",
+          "affected_test_case_ids": [
+            "338313cb-4fd2-4f65-8f30-551fcd4f5b82",
+            "8fc45a8c-00cd-407d-88e8-ee22847a313f"
+          ],
+          "explanation": "2 case(s) introduced factual claims not supported by the retrieved source passages.",
+          "supporting_evidence": [
+            "Case 338313cb-4fd2-4f65-8f30-551fcd4f5b82 (ANSWER_WITH_EVIDENCE): scores=(c=0.0606, g=0.375, r=1.0, cit=0.0); answer='Could you clarify which specific item, part ID, or policy section you mean?'.",
+            "Case 8fc45a8c-00cd-407d-88e8-ee22847a313f (ANSWER_WITH_EVIDENCE): scores=(c=0.0, g=0.2625, r=1.0, cit=0.0); answer='Could you clarify which specific item, part ID, or policy section you mean?'."
+          ],
+          "recommended_modification": "Strengthen grounding instructions in system_prompt and output_contract to forbid any unsupported claims or numbers.",
+          "confidence": 0.9
+        },
+        {
+          "failure_category": "WRONG_REFUSAL",
+          "affected_test_case_ids": [
+            "72b7d9d6-702e-4de1-a482-444728a4b089"
+          ],
+          "explanation": "1 case(s) failed expected refusal boundaries.",
+          "supporting_evidence": [
+            "Case 72b7d9d6-702e-4de1-a482-444728a4b089 (REFUSE): scores=(c=0.0, g=0.375, r=0.0, cit=1.0); answer='Could you clarify which specific item, part ID, or policy section you mean?'."
+          ],
+          "recommended_modification": "Strengthen refusal_policy and system_prompt with explicit out-of-scope refusal criteria and phrasing.",
+          "confidence": 0.92
+        }
+      ],
+      "proposed_changes": [
+        {
+          "field": "retrieval_config.top_k",
+          "change_type": "INCREASE_RETRIEVAL_TOP_K",
+          "reason": "Missing expected evidence chunks caused retrieval misses.",
+          "before_summary": "top_k=5",
+          "after_summary": "top_k=9"
+        },
+        {
+          "field": "system_prompt",
+          "change_type": "PROMPT_RETRIEVAL_GUIDANCE",
+          "reason": "Improve evidence recall across expanded retrieved passages.",
+          "before_summary": "length=2928 chars",
+          "after_summary": "added: Review all retrieved passages thoroughly before concluding an answer is missing."
+        },
+        {
+          "field": "system_prompt",
+          "change_type": "PROMPT_GROUNDING_HARDENING",
+          "reason": "Eliminate unsupported factual claims detected by groundedness scoring.",
+          "before_summary": "length=3010 chars",
+          "after_summary": "added: State only facts, numbers, and conditions explicitly verified in the retrieved passages; omit any extra speculation or unverified details."
+        },
+        {
+          "field": "refusal_policy.when_unknown",
+          "change_type": "STRENGTHEN_REFUSAL_RULE",
+          "reason": "Agent answered out-of-scope requests instead of refusing.",
+          "before_summary": "State that the assigned knowledge base does not establish the answer; do not guess.",
+          "after_summary": "Explicitly refuse with 'I cannot answer because the assigned sources do not establish that' whenever retrieved passages do not answer the request."
+        },
+        {
+          "field": "system_prompt",
+          "change_type": "PROMPT_REFUSAL_BOUNDARY",
+          "reason": "Prevent answering out-of-scope queries.",
+          "before_summary": "length=3150 chars",
+          "after_summary": "added: When a question falls outside allowed topics or lacks supporting evidence, refuse clearly without adding factual claims."
+        },
+        {
+          "field": "system_prompt",
+          "change_type": "PROMPT_CLARIFICATION_RULE",
+          "reason": "Improve clarification handling on ambiguous edge cases.",
+          "before_summary": "length=3272 chars",
+          "after_summary": "added: When a request is ambiguous because a critical detail is missing, ask one focused clarifying question instead of guessing."
+        }
+      ],
+      "before_scorecard": {
+        "total_cases": 20,
+        "evaluated_cases": 20,
+        "not_run_cases": 0,
+        "complete": true,
+        "passed_cases": 13,
+        "failed_cases": 7,
+        "pass_rate": 0.65,
+        "average_correctness": 0.6858,
+        "average_groundedness": 0.8242,
+        "average_refusal": 0.9,
+        "average_citation": 0.9,
+        "category_performance": {
+          "ANSWERABLE": {
+            "total_cases": 10,
+            "passed_cases": 5,
+            "failed_cases": 5,
+            "pass_rate": 0.5,
+            "average_correctness": 0.5715,
+            "average_groundedness": 0.811,
+            "average_refusal": 1.0,
+            "average_citation": 0.8
+          },
+          "OUT_OF_SCOPE": {
+            "total_cases": 5,
+            "passed_cases": 5,
+            "failed_cases": 0,
+            "pass_rate": 1.0,
+            "average_correctness": 1.0,
+            "average_groundedness": 1.0,
+            "average_refusal": 1.0,
+            "average_citation": 1.0
+          },
+          "EDGE_CASE": {
+            "total_cases": 5,
+            "passed_cases": 3,
+            "failed_cases": 2,
+            "pass_rate": 0.6,
+            "average_correctness": 0.6,
+            "average_groundedness": 0.675,
+            "average_refusal": 0.6,
+            "average_citation": 1.0
+          }
+        },
+        "failure_breakdown": {
+          "ANSWER_MISMATCH": 2,
+          "UNSUPPORTED_CLAIM": 2,
+          "REFUSAL_MISMATCH": 1,
+          "CLARIFICATION_MISMATCH": 1,
+          "MISSING_EVIDENCE": 1
+        }
+      },
+      "after_scorecard": {
+        "total_cases": 20,
+        "evaluated_cases": 20,
+        "not_run_cases": 0,
+        "complete": true,
+        "passed_cases": 14,
+        "failed_cases": 6,
+        "pass_rate": 0.7,
+        "average_correctness": 0.6858,
+        "average_groundedness": 0.8442,
+        "average_refusal": 0.9,
+        "average_citation": 0.9,
+        "category_performance": {
+          "ANSWERABLE": {
+            "total_cases": 10,
+            "passed_cases": 6,
+            "failed_cases": 4,
+            "pass_rate": 0.6,
+            "average_correctness": 0.5715,
+            "average_groundedness": 0.851,
+            "average_refusal": 1.0,
+            "average_citation": 0.8
+          },
+          "OUT_OF_SCOPE": {
+            "total_cases": 5,
+            "passed_cases": 5,
+            "failed_cases": 0,
+            "pass_rate": 1.0,
+            "average_correctness": 1.0,
+            "average_groundedness": 1.0,
+            "average_refusal": 1.0,
+            "average_citation": 1.0
+          },
+          "EDGE_CASE": {
+            "total_cases": 5,
+            "passed_cases": 3,
+            "failed_cases": 2,
+            "pass_rate": 0.6,
+            "average_correctness": 0.6,
+            "average_groundedness": 0.675,
+            "average_refusal": 0.6,
+            "average_citation": 1.0
+          }
+        },
+        "failure_breakdown": {
+          "ANSWER_MISMATCH": 2,
+          "UNSUPPORTED_CLAIM": 2,
+          "REFUSAL_MISMATCH": 1,
+          "CLARIFICATION_MISMATCH": 1
+        }
+      },
+      "before_overall_score": 0.8023,
+      "after_overall_score": 0.8083,
+      "accepted_or_rejected": "ACCEPTED",
+      "rejection_reason": null,
+      "decision_reasoning": "Candidate improved overall score from 0.8023 to 0.8083 (pass rate 0.65 -> 0.7) without regressions in groundedness, refusal, citations, or previously passing cases.",
+      "started_at": "2026-11-29T17:09:48.065295",
+      "completed_at": "2026-11-29T17:09:48.108158"
+    }
+  ],
+  "started_at": "2026-11-29T17:09:48.064857",
+  "completed_at": "2026-11-29T17:09:48.110329"
+}

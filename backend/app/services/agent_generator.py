@@ -91,7 +91,10 @@ class AgentGeneratorService:
     def _latest_record(db: Session, agent_id: str) -> AgentDefinitionRecord | None:
         return db.scalar(
             select(AgentDefinitionRecord)
-            .where(AgentDefinitionRecord.agent_id == agent_id)
+            .where(
+                AgentDefinitionRecord.agent_id == agent_id,
+                AgentDefinitionRecord.is_accepted.is_(True),
+            )
             .order_by(desc(AgentDefinitionRecord.created_at), desc(AgentDefinitionRecord.record_id))
             .limit(1)
         )
@@ -484,9 +487,13 @@ class AgentGeneratorService:
         return self._definition(record)
 
     def list(self, db: Session, source_session_id: str | None = None) -> list[AgentDefinition]:
-        query = select(AgentDefinitionRecord).order_by(
-            desc(AgentDefinitionRecord.created_at),
-            desc(AgentDefinitionRecord.record_id),
+        query = (
+            select(AgentDefinitionRecord)
+            .where(AgentDefinitionRecord.is_accepted.is_(True))
+            .order_by(
+                desc(AgentDefinitionRecord.created_at),
+                desc(AgentDefinitionRecord.record_id),
+            )
         )
         if source_session_id:
             session_id = self._normalize_id(source_session_id, "session_id")

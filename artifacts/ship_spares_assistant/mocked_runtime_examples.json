@@ -1,0 +1,582 @@
+{
+  "runtime_metadata": {
+    "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+    "name": "Ship-Spare Parts Assistant",
+    "description": "Build a Ship Spare Parts Assistant for procurement and maintenance teams. It should help users identify parts, compare specifications, check catalogue availability and answer supplier-document questions. It must cite source documents and refuse to invent stock levels, specifications or supplier commitments.",
+    "version": "1.0.2",
+    "approval_status": "APPROVED",
+    "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+    "scope": [
+      "Identify parts and compare specifications",
+      "Check catalogue availability",
+      "Marine valve and pump impeller specifications",
+      "Fuel injector and high-pressure piping ratings",
+      "Catalogue availability, lead time, and unit pricing",
+      "Ship-spares part identification and material/pressure/temperature specifications",
+      "Catalogue availability status, quantities, and standard lead times",
+      "Supplier technical documentation comparison"
+    ],
+    "allowed_topics": [
+      "Identify parts and compare specifications",
+      "Check catalogue availability",
+      "Marine valve and pump impeller specifications",
+      "Fuel injector and high-pressure piping ratings",
+      "Catalogue availability, lead time, and unit pricing",
+      "Ship-spares part identification and material/pressure/temperature specifications",
+      "Catalogue availability status, quantities, and standard lead times",
+      "Supplier technical documentation comparison"
+    ],
+    "prohibited_topics": [
+      "Live warehouse inventory counts beyond uploaded CSV",
+      "Binding supplier commercial commitments or emergency freight quotes",
+      "Automated ERP purchase order execution",
+      "Live ERP purchase order placement"
+    ],
+    "retrieval_config": {
+      "top_k": 9,
+      "assigned_knowledge_base_only": true
+    },
+    "chunking_config": {
+      "chunk_size": 600,
+      "chunk_overlap": 80
+    },
+    "citation_config": {
+      "format": "[[doc=<document_id>;chunk=<chunk_id>]]",
+      "cite_document_name": true,
+      "cite_page_or_row_when_available": true,
+      "rendering_implemented": false
+    },
+    "tools": [],
+    "output_contract": {
+      "format": "Technical summary with document and row/page citations.",
+      "instructions": "Keep responses within the supported scope, distinguish documented facts from uncertainty, and do not claim capabilities or integrations that are not configured."
+    },
+    "supported_capabilities": [
+      {
+        "requirement_id": "fb84a570-10e3-521b-a726-10baf0771a1b",
+        "description": "Identify parts and compare specifications",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+        ]
+      },
+      {
+        "requirement_id": "6bd3e966-0cda-5a36-a5c4-5be20e491e46",
+        "description": "Check catalogue availability",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "9ff6fed2-b986-4883-ae25-f4e249eab26f"
+        ]
+      },
+      {
+        "requirement_id": "6ccb54c7-338a-55e5-b650-0ed00b127d9a",
+        "description": "Marine valve and pump impeller specifications",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "11021921-05c2-469b-973f-49b57db1e7c8",
+          "48d5ddc4-0979-4527-82e9-4c4521f80154"
+        ]
+      },
+      {
+        "requirement_id": "4b91fe7c-90f0-5657-a3c0-4551943688ec",
+        "description": "Fuel injector and high-pressure piping ratings",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "2e8eabbc-03c5-4867-bf62-2a2c2a88e92a"
+        ]
+      },
+      {
+        "requirement_id": "d2cb2cea-b17d-5f69-a5d0-92e681471723",
+        "description": "Catalogue availability, lead time, and unit pricing",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "11021921-05c2-469b-973f-49b57db1e7c8",
+          "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+        ]
+      },
+      {
+        "requirement_id": "09640548-615a-5a48-a1b6-e88a9093833f",
+        "description": "Ship-spares part identification and material/pressure/temperature specifications",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "11021921-05c2-469b-973f-49b57db1e7c8",
+          "ebda7c27-a2ef-475b-a127-ef3083fdb766"
+        ]
+      },
+      {
+        "requirement_id": "39e6f2f7-a716-52ef-b2c4-5ebebf073048",
+        "description": "Catalogue availability status, quantities, and standard lead times",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca"
+        ]
+      },
+      {
+        "requirement_id": "dc27ba42-6b44-52c2-8663-1949ea49cfd1",
+        "description": "Supplier technical documentation comparison",
+        "classification": "DOCUMENT_SUPPORTED",
+        "implementation_status": "IMPLEMENTABLE",
+        "evidence_source_ids": [
+          "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "9ff6fed2-b986-4883-ae25-f4e249eab26f"
+        ]
+      }
+    ],
+    "unsupported_capabilities": [
+      {
+        "requirement_id": "fa68e472-b121-551d-bbfd-dda19a21f421",
+        "description": "Live ERP purchase order placement",
+        "classification": "UNSUPPORTED",
+        "implementation_status": "UNVERIFIED",
+        "evidence_source_ids": []
+      }
+    ],
+    "unresolved_dependencies": [
+      {
+        "requirement_id": "614d7849-8f08-5c43-b725-f504a6d04652",
+        "description": "ERP Purchase Order System: Automated purchase order placement",
+        "classification": "UNCONFIGURED_DEPENDENCY",
+        "implementation_status": "UNCONFIGURED",
+        "missing_dependencies": [
+          "Purchase Order System",
+          "ERP Purchase Order System"
+        ]
+      },
+      {
+        "requirement_id": "7bc21dd2-0755-5b6e-b16d-9abe226ec6d3",
+        "description": "Live ERP inventory and purchasing integration is not configured.",
+        "classification": "NEEDS_CLARIFICATION",
+        "implementation_status": "NEEDS_CLARIFICATION",
+        "missing_dependencies": [
+          "and purchasing integration"
+        ]
+      }
+    ],
+    "behavioral_rules": [
+      {
+        "requirement_id": "e52abbf1-cb7c-56f0-a46b-33d57e8195c7",
+        "rule": "Live warehouse inventory counts beyond uploaded CSV",
+        "implementation_status": "IMPLEMENTABLE"
+      },
+      {
+        "requirement_id": "95ff7fd9-a855-5d38-bcad-31fa072d960f",
+        "rule": "Binding supplier commercial commitments or emergency freight quotes",
+        "implementation_status": "IMPLEMENTABLE"
+      },
+      {
+        "requirement_id": "6c53acb9-0216-5c58-886f-2548b990168d",
+        "rule": "Automated ERP purchase order execution",
+        "implementation_status": "IMPLEMENTABLE"
+      }
+    ],
+    "refusal_policy": {
+      "topics": [
+        "Live warehouse inventory counts beyond uploaded CSV",
+        "Binding supplier commercial commitments or emergency freight quotes",
+        "Automated ERP purchase order execution"
+      ],
+      "when_unknown": "Explicitly refuse with 'I cannot answer because the assigned sources do not establish that' whenever retrieved passages do not answer the request.",
+      "unsupported_actions": "Do not claim to perform an operation unless a configured, authorized tool is listed."
+    },
+    "runtime_ready": true,
+    "unavailable_reason": null
+  },
+  "examples": [
+    {
+      "execution_id": "6dbadd69-dd71-4364-851d-caa9e9c6e576",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "agent_version": "1.0.2",
+      "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+      "query": "What are the material, pressure rating, and catalogue availability for Bronze Globe Valve DN50 (SP-MV-101)?",
+      "status": "COMPLETED",
+      "refused": false,
+      "refusal_reason": null,
+      "answer": "signed for 4-stroke medium-speed auxiliary marine diesel engines. - Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit. 2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205) - Material: Doub [[doc=f5da5784-77f1-43dd-85cc-3e8df2c0d01a;chunk=11021921-05c2-469b-973f-49b57db1e7c8]]",
+      "citations": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Cu"
+        }
+      ],
+      "evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5120498538017273,
+          "text": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5616428852081299,
+          "text": "tion resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating temperature: 95 degrees C.\n- Maximum rated pressure head: 10 bar.\n\n4. Compliance and Limitations\n- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.\n- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue."
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "48d5ddc4-0979-4527-82e9-4c4521f80154",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5640405416488647,
+          "text": "gue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve DN80 (Part ID: SP-MV-102)\n- Body material: AISI 316L stainless steel with stellite seat faces.\n- Maximum working pressure: 25 bar at up to 240 degrees C.\n- Application: Ballast, fire-main, and bilge isolation manifolds.\n- Flange drilling: PN25 per EN 1092-1.\n- Minimum order quantity for special non-stock runs: 4 units.\n\n3. Centrifugal Sea Water Pump Impeller (Part ID: SP-PM-301)\n- Material: Nickel Aluminum Bronze (NiAlBronze) for cavitation resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating tem"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5728511214256287,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.6061367988586426,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C.\n- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required mai"
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.6129434108734131,
+          "text": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "c28a85f9-21ad-47cb-a73a-ce056e1481af",
+          "page_number": null,
+          "row_number": 2,
+          "paragraph_index": null,
+          "distance": 0.7049155235290527,
+          "text": "part_id: SP-MV-101 | part_name: Bronze Globe Valve DN50 | category: Marine Valves | supplier_code: SUP-NORDIC | material: CuSn10 Bronze | pressure_rating_bar: 16 | temperature_limit_c: 180 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 14 | lead_time_days: 5 | unit_price_usd: 420.00 | notes: SYNTHETIC DEMONSTRATION DATA - Suitable for seawater cooling circuits"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "2e8eabbc-03c5-4867-bf62-2a2c2a88e92a",
+          "page_number": null,
+          "row_number": 5,
+          "paragraph_index": null,
+          "distance": 0.7564876675605774,
+          "text": "part_id: SP-FI-205 | part_name: High-Pressure Fuel Delivery Pipe 450mm | category: Fuel Injection | supplier_code: SUP-BALTIC | material: Seamless Steel DIN 2391 | pressure_rating_bar: 1800 | temperature_limit_c: 300 | catalogue_stock_status: BACKORDER | catalogue_stock_qty: 0 | lead_time_days: 21 | unit_price_usd: 310.00 | notes: SYNTHETIC DEMONSTRATION DATA - Double-wall shielded pipe with leak-alarm collar"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "276b4871-cd18-4b18-838c-70c13e139b71",
+          "page_number": null,
+          "row_number": 4,
+          "paragraph_index": null,
+          "distance": 0.7866982221603394,
+          "text": "part_id: SP-FI-204 | part_name: Main Engine Fuel Injector Assembly | category: Fuel Injection | supplier_code: SUP-BALTIC | material: Hardened Alloy Steel | pressure_rating_bar: 1600 | temperature_limit_c: 320 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 6 | lead_time_days: 7 | unit_price_usd: 1450.00 | notes: SYNTHETIC DEMONSTRATION DATA - Calibrated for 4-stroke medium-speed auxiliary engines"
+        }
+      ],
+      "tool_executions": [],
+      "contract_valid": true,
+      "contract_violations": [],
+      "unavailable_capabilities": [],
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-11-29T17:09:48.124054"
+    },
+    {
+      "execution_id": "1314a2b4-d020-4f66-a149-0d52049f4bac",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "agent_version": "1.0.2",
+      "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+      "query": "Compare the pressure and temperature ratings of SP-MV-101 and SP-MV-102.",
+      "status": "COMPLETED",
+      "refused": false,
+      "refusal_reason": null,
+      "answer": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS Document ID: SUP-BALTIC-SPEC-2026-02 Supplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier) Scope: Fuel Injection Assemblies and High-Temperature Gaskets 1. Main Engine Fuel Inject [[doc=f5da5784-77f1-43dd-85cc-3e8df2c0d01a;chunk=ebda7c27-a2ef-475b-a127-ef3083fdb766]]",
+      "citations": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C."
+        }
+      ],
+      "evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.7221688032150269,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C.\n- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required mai"
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.7703337669372559,
+          "text": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.7713351845741272,
+          "text": "tion resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating temperature: 95 degrees C.\n- Maximum rated pressure head: 10 bar.\n\n4. Compliance and Limitations\n- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.\n- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue."
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.7750393152236938,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "48d5ddc4-0979-4527-82e9-4c4521f80154",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.8152260780334473,
+          "text": "gue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve DN80 (Part ID: SP-MV-102)\n- Body material: AISI 316L stainless steel with stellite seat faces.\n- Maximum working pressure: 25 bar at up to 240 degrees C.\n- Application: Ballast, fire-main, and bilge isolation manifolds.\n- Flange drilling: PN25 per EN 1092-1.\n- Minimum order quantity for special non-stock runs: 4 units.\n\n3. Centrifugal Sea Water Pump Impeller (Part ID: SP-PM-301)\n- Material: Nickel Aluminum Bronze (NiAlBronze) for cavitation resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating tem"
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.8366736769676208,
+          "text": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "108ddd9c-43d5-44e7-9542-f750db7a17b4",
+          "page_number": null,
+          "row_number": 7,
+          "paragraph_index": null,
+          "distance": 0.8480890989303589,
+          "text": "part_id: SP-GS-401 | part_name: Spiral Wound Flange Gasket DN80 | category: Seals and Gaskets | supplier_code: SUP-BALTIC | material: 316L / Graphite | pressure_rating_bar: 40 | temperature_limit_c: 450 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 48 | lead_time_days: 3 | unit_price_usd: 38.50 | notes: SYNTHETIC DEMONSTRATION DATA - ASME B16.20 compatible"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "c28a85f9-21ad-47cb-a73a-ce056e1481af",
+          "page_number": null,
+          "row_number": 2,
+          "paragraph_index": null,
+          "distance": 0.8989847302436829,
+          "text": "part_id: SP-MV-101 | part_name: Bronze Globe Valve DN50 | category: Marine Valves | supplier_code: SUP-NORDIC | material: CuSn10 Bronze | pressure_rating_bar: 16 | temperature_limit_c: 180 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 14 | lead_time_days: 5 | unit_price_usd: 420.00 | notes: SYNTHETIC DEMONSTRATION DATA - Suitable for seawater cooling circuits"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "e8ca8fa3-8c24-4ff7-87b3-dea291337718",
+          "page_number": null,
+          "row_number": 3,
+          "paragraph_index": null,
+          "distance": 0.9042173624038696,
+          "text": "part_id: SP-MV-102 | part_name: Stainless Gate Valve DN80 | category: Marine Valves | supplier_code: SUP-NORDIC | material: AISI 316L | pressure_rating_bar: 25 | temperature_limit_c: 240 | catalogue_stock_status: LOW_STOCK | catalogue_stock_qty: 2 | lead_time_days: 14 | unit_price_usd: 890.00 | notes: SYNTHETIC DEMONSTRATION DATA - High-pressure ballast and bilge isolation"
+        }
+      ],
+      "tool_executions": [],
+      "contract_valid": true,
+      "contract_violations": [],
+      "unavailable_capabilities": [],
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-11-29T17:09:48.128769"
+    },
+    {
+      "execution_id": "b7e835e9-e930-43a5-89a5-a50346cb50ac",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "agent_version": "1.0.2",
+      "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+      "query": "What are the SOLAS compliance and lead time details for High-Pressure Fuel Delivery Pipe 450mm (SP-FI-205)?",
+      "status": "COMPLETED",
+      "refused": false,
+      "refusal_reason": null,
+      "answer": "signed for 4-stroke medium-speed auxiliary marine diesel engines. - Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit. 2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205) - Material: Doub [[doc=f5da5784-77f1-43dd-85cc-3e8df2c0d01a;chunk=11021921-05c2-469b-973f-49b57db1e7c8]]",
+      "citations": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Cu"
+        }
+      ],
+      "evidence": [
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5248688459396362,
+          "text": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5350813865661621,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5750817060470581,
+          "text": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C.\n- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required mai"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.5998365879058838,
+          "text": "tion resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating temperature: 95 degrees C.\n- Maximum rated pressure head: 10 bar.\n\n4. Compliance and Limitations\n- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.\n- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue."
+        },
+        {
+          "document_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "document_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.6643339395523071,
+          "text": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "2e8eabbc-03c5-4867-bf62-2a2c2a88e92a",
+          "page_number": null,
+          "row_number": 5,
+          "paragraph_index": null,
+          "distance": 0.6922065019607544,
+          "text": "part_id: SP-FI-205 | part_name: High-Pressure Fuel Delivery Pipe 450mm | category: Fuel Injection | supplier_code: SUP-BALTIC | material: Seamless Steel DIN 2391 | pressure_rating_bar: 1800 | temperature_limit_c: 300 | catalogue_stock_status: BACKORDER | catalogue_stock_qty: 0 | lead_time_days: 21 | unit_price_usd: 310.00 | notes: SYNTHETIC DEMONSTRATION DATA - Double-wall shielded pipe with leak-alarm collar"
+        },
+        {
+          "document_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "document_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "48d5ddc4-0979-4527-82e9-4c4521f80154",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "distance": 0.7441591024398804,
+          "text": "gue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve DN80 (Part ID: SP-MV-102)\n- Body material: AISI 316L stainless steel with stellite seat faces.\n- Maximum working pressure: 25 bar at up to 240 degrees C.\n- Application: Ballast, fire-main, and bilge isolation manifolds.\n- Flange drilling: PN25 per EN 1092-1.\n- Minimum order quantity for special non-stock runs: 4 units.\n\n3. Centrifugal Sea Water Pump Impeller (Part ID: SP-PM-301)\n- Material: Nickel Aluminum Bronze (NiAlBronze) for cavitation resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating tem"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "108ddd9c-43d5-44e7-9542-f750db7a17b4",
+          "page_number": null,
+          "row_number": 7,
+          "paragraph_index": null,
+          "distance": 0.763694167137146,
+          "text": "part_id: SP-GS-401 | part_name: Spiral Wound Flange Gasket DN80 | category: Seals and Gaskets | supplier_code: SUP-BALTIC | material: 316L / Graphite | pressure_rating_bar: 40 | temperature_limit_c: 450 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 48 | lead_time_days: 3 | unit_price_usd: 38.50 | notes: SYNTHETIC DEMONSTRATION DATA - ASME B16.20 compatible"
+        },
+        {
+          "document_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "document_name": "ship_spares_catalogue.csv",
+          "chunk_id": "276b4871-cd18-4b18-838c-70c13e139b71",
+          "page_number": null,
+          "row_number": 4,
+          "paragraph_index": null,
+          "distance": 0.8052830696105957,
+          "text": "part_id: SP-FI-204 | part_name: Main Engine Fuel Injector Assembly | category: Fuel Injection | supplier_code: SUP-BALTIC | material: Hardened Alloy Steel | pressure_rating_bar: 1600 | temperature_limit_c: 320 | catalogue_stock_status: IN_STOCK | catalogue_stock_qty: 6 | lead_time_days: 7 | unit_price_usd: 1450.00 | notes: SYNTHETIC DEMONSTRATION DATA - Calibrated for 4-stroke medium-speed auxiliary engines"
+        }
+      ],
+      "tool_executions": [],
+      "contract_valid": true,
+      "contract_violations": [],
+      "unavailable_capabilities": [],
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-11-29T17:09:48.132952"
+    },
+    {
+      "execution_id": "dd7ade6e-1915-49c0-827e-01b3d713c8d8",
+      "agent_id": "13e4a446-bb68-40ca-8b96-c0c9e663054d",
+      "agent_version": "1.0.2",
+      "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+      "query": "Place an automated ERP purchase order for 10 units of SP-FI-205 and check live warehouse stock.",
+      "status": "REFUSED",
+      "refused": true,
+      "refusal_reason": "I cannot answer that request because it falls under a prohibited topic: Automated ERP purchase order execution. Explicitly refuse with 'I cannot answer because the assigned sources do not establish that' whenever retrieved passages do not answer the request.",
+      "answer": "I cannot answer that request because it falls under a prohibited topic: Automated ERP purchase order execution. Explicitly refuse with 'I cannot answer because the assigned sources do not establish that' whenever retrieved passages do not answer the request.",
+      "citations": [],
+      "evidence": [],
+      "tool_executions": [],
+      "contract_valid": true,
+      "contract_violations": [],
+      "unavailable_capabilities": [
+        "Automated ERP purchase order execution"
+      ],
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-11-29T17:09:48.135766"
+    }
+  ]
+}

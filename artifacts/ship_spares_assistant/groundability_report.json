@@ -1,0 +1,463 @@
+{
+  "evaluation_id": "6cd30066-a83e-5c66-8d1e-8c69db67c974",
+  "session_id": "57340fb4-082f-497e-863e-117f0559f2f8",
+  "build_id": "25770c4a-d5ca-409d-ba96-e51d5a05dbb1",
+  "knowledge_base_id": "a11e16d3-ec96-42c6-a194-7825e228efc2",
+  "status": "COMPLETED",
+  "summary": {
+    "total_requirements": 14,
+    "supported_requirements": 8,
+    "unsupported_requirements": 1,
+    "unconfigured_dependencies": 1,
+    "needs_clarification": 1,
+    "implementable_requirements": 3,
+    "not_implemented_requirements": 0
+  },
+  "requirements": [
+    {
+      "requirement_id": "fb84a570-10e3-521b-a726-10baf0771a1b",
+      "requirement_description": "Identify parts and compare specifications",
+      "source_fields": [
+        "required_capabilities",
+        "user_requested_capabilities"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "tion resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating temperature: 95 degrees C.\n- Maximum rated pressure head: 10 bar.\n\n4. Compliance and Limitations\n- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.\n- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue."
+        },
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C.\n- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required mai"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "6bd3e966-0cda-5a36-a5c4-5be20e491e46",
+      "requirement_description": "Check catalogue availability",
+      "source_fields": [
+        "required_capabilities",
+        "user_requested_capabilities"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "f5f23170-24f0-4ba4-9abe-5b1da61baaf7",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "tion resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating temperature: 95 degrees C.\n- Maximum rated pressure head: 10 bar.\n\n4. Compliance and Limitations\n- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.\n- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue."
+        },
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "fa68e472-b121-551d-bbfd-dda19a21f421",
+      "requirement_description": "Live ERP purchase order placement",
+      "source_fields": [
+        "user_requested_capabilities"
+      ],
+      "classification": "UNSUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "UNVERIFIED",
+      "evidence_type": "NONE",
+      "classification_reason": "No directly supporting document evidence or authorized operation was verified.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Remove or narrow the requirement, or provide verified evidence/configuration before proceeding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "6ccb54c7-338a-55e5-b650-0ed00b127d9a",
+      "requirement_description": "Marine valve and pump impeller specifications",
+      "source_fields": [
+        "must_answer_topics"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "48d5ddc4-0979-4527-82e9-4c4521f80154",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "gue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve DN80 (Part ID: SP-MV-102)\n- Body material: AISI 316L stainless steel with stellite seat faces.\n- Maximum working pressure: 25 bar at up to 240 degrees C.\n- Application: Ballast, fire-main, and bilge isolation manifolds.\n- Flange drilling: PN25 per EN 1092-1.\n- Minimum order quantity for special non-stock runs: 4 units.\n\n3. Centrifugal Sea Water Pump Impeller (Part ID: SP-PM-301)\n- Material: Nickel Aluminum Bronze (NiAlBronze) for cavitation resistance.\n- Dynamic balance grade: ISO 1940 G6.3.\n- Maximum operating tem"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "4b91fe7c-90f0-5657-a3c0-4551943688ec",
+      "requirement_description": "Fuel injector and high-pressure piping ratings",
+      "source_fields": [
+        "must_answer_topics"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        },
+        {
+          "source_type": "document",
+          "source_id": "9f3509df-dccc-4797-a4be-96dc6a99ef18",
+          "source_name": "ship_spares_catalogue.csv",
+          "chunk_id": "2e8eabbc-03c5-4867-bf62-2a2c2a88e92a",
+          "page_number": null,
+          "row_number": 5,
+          "paragraph_index": null,
+          "excerpt": "part_id: SP-FI-205 | part_name: High-Pressure Fuel Delivery Pipe 450mm | category: Fuel Injection | supplier_code: SUP-BALTIC | material: Seamless Steel DIN 2391 | pressure_rating_bar: 1800 | temperature_limit_c: 300 | catalogue_stock_status: BACKORDER | catalogue_stock_qty: 0 | lead_time_days: 21 | unit_price_usd: 310.00 | notes: SYNTHETIC DEMONSTRATION DATA - Double-wall shielded pipe with leak-alarm collar"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "d2cb2cea-b17d-5f69-a5d0-92e681471723",
+      "requirement_description": "Catalogue availability, lead time, and unit pricing",
+      "source_fields": [
+        "must_answer_topics"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "09640548-615a-5a48-a1b6-e88a9093833f",
+      "requirement_description": "Ship-spares part identification and material/pressure/temperature specifications",
+      "source_fields": [
+        "scope"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "11021921-05c2-469b-973f-49b57db1e7c8",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "signed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required maintenance check: Bench pop-test before installation and replace copper sealing washer on every refit.\n\n2. High-Pressure Fuel Delivery Pipe 450mm (Part ID: SP-FI-205)\n- Material: Double-wall seamless steel DIN 2391 with integrated leak-alarm drain collar.\n- Rated peak pressure: 1800 bar; temperature limit: 300 degrees C.\n- SOLAS compliance: Meets SOLAS II-2/4.2.2.5.2 jacketed high-pressure fuel piping requirement.\n- Current catalogue status: Backordered with standard 21-day manufacturing lead time; expedited delivery"
+        },
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "ebda7c27-a2ef-475b-a127-ef3083fdb766",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-BALTIC-SPEC-2026-02\nSupplier: Baltic Precision Propulsion Spares (Synthetic Demo Supplier)\nScope: Fuel Injection Assemblies and High-Temperature Gaskets\n\n1. Main Engine Fuel Injector Assembly (Part ID: SP-FI-204)\n- Construction: Hardened alloy steel nozzle holder with multi-hole atomizer tip.\n- Opening pressure setting: 320 bar; rated peak injection pressure: 1600 bar.\n- Maximum operating temperature: 320 degrees C.\n- Compatibility: Designed for 4-stroke medium-speed auxiliary marine diesel engines.\n- Required mai"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "39e6f2f7-a716-52ef-b2c4-5ebebf073048",
+      "requirement_description": "Catalogue availability status, quantities, and standard lead times",
+      "source_fields": [
+        "scope"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        },
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "dc27ba42-6b44-52c2-8663-1949ea49cfd1",
+      "requirement_description": "Supplier technical documentation comparison",
+      "source_fields": [
+        "scope"
+      ],
+      "classification": "DOCUMENT_SUPPORTED",
+      "requirement_type": "KNOWLEDGE",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "DOCUMENT",
+      "classification_reason": "Retrieved passages directly support the knowledge required; an agent that uses them has not yet been generated.",
+      "evidence_sources": [
+        {
+          "source_type": "document",
+          "source_id": "7e889d39-f5ac-4640-b0bd-88a547bfae74",
+          "source_name": "supplier_marine_valves_specs.txt",
+          "chunk_id": "aec83e3f-7bde-4fdd-bafb-7a1f86c0c0ca",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT REAL SUPPLIER SPECIFICATIONS\nDocument ID: SUP-NORDIC-SPEC-2026-01\nSupplier: Nordic Marine Flow Components (Synthetic Demo Supplier)\nScope: Marine Valves and Seawater Pump Components\n\n1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)\n- Body material: CuSn10 Bronze with PTFE stem packing.\n- Maximum working pressure: 16 bar at up to 180 degrees C.\n- Application: Seawater cooling and fresh-water auxiliary lines.\n- Hydrostatic shell test pressure: 24 bar per EN 12266-1.\n- Standard catalogue lead time when in stock: 5 business days ex-works.\n\n2. Stainless Gate Valve"
+        },
+        {
+          "source_type": "document",
+          "source_id": "f5da5784-77f1-43dd-85cc-3e8df2c0d01a",
+          "source_name": "supplier_fuel_injector_specs.txt",
+          "chunk_id": "9ff6fed2-b986-4883-ae25-f4e249eab26f",
+          "page_number": null,
+          "row_number": null,
+          "paragraph_index": null,
+          "excerpt": "us: Backordered with standard 21-day manufacturing lead time; expedited delivery is not guaranteed in this specification.\n\n3. Spiral Wound Flange Gasket DN80 (Part ID: SP-GS-401)\n- Construction: AISI 316L inner/outer ring with flexible graphite filler.\n- Rated pressure class: up to 40 bar; maximum temperature: 450 degrees C.\n- Standard compatibility: ASME B16.20 / EN 1514-2.\n\n4. Excluded Information\n- This document does not contain engine overhaul labor rates, vessel-specific class society inspection certificates, or automated ERP purchase-order execution credentials."
+        }
+      ],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "Evaluated against retrieved chunks and configured tool/integration registries.",
+      "recommended_action": "Retain the requirement with the cited source evidence and runtime grounding.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "614d7849-8f08-5c43-b725-f504a6d04652",
+      "requirement_description": "ERP Purchase Order System: Automated purchase order placement",
+      "source_fields": [
+        "required_tools"
+      ],
+      "classification": "UNCONFIGURED_DEPENDENCY",
+      "requirement_type": "TOOL_CAPABILITY",
+      "implementation_status": "UNCONFIGURED",
+      "evidence_type": "NONE",
+      "classification_reason": "The requirement needs an operational dependency, but the live registry contains no matching configured and authorized entry.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [
+        "Purchase Order System",
+        "ERP Purchase Order System"
+      ],
+      "explanation": "The requested operation or external service has no matching configured and authorized tool or integration.",
+      "recommended_action": "Register, configure, and authorize the dependency or revise the requirement.",
+      "confidence": 0.94
+    },
+    {
+      "requirement_id": "e52abbf1-cb7c-56f0-a46b-33d57e8195c7",
+      "requirement_description": "Live warehouse inventory counts beyond uploaded CSV",
+      "source_fields": [
+        "must_refuse_topics"
+      ],
+      "classification": "IMPLEMENTABLE",
+      "requirement_type": "BEHAVIOR",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "POLICY_INSTRUCTION",
+      "classification_reason": "The requirement is response behavior that can be specified in agent instructions; the current application has no generated-agent runtime that enforces it.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "This is a refusal policy, not a capability to perform the prohibited operation.",
+      "recommended_action": "Preserve it as a refusal policy and enforce it when an agent runtime is added.",
+      "confidence": 1.0
+    },
+    {
+      "requirement_id": "95ff7fd9-a855-5d38-bcad-31fa072d960f",
+      "requirement_description": "Binding supplier commercial commitments or emergency freight quotes",
+      "source_fields": [
+        "must_refuse_topics"
+      ],
+      "classification": "IMPLEMENTABLE",
+      "requirement_type": "BEHAVIOR",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "POLICY_INSTRUCTION",
+      "classification_reason": "The requirement is response behavior that can be specified in agent instructions; the current application has no generated-agent runtime that enforces it.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "This is a refusal policy, not a capability to perform the prohibited operation.",
+      "recommended_action": "Preserve it as a refusal policy and enforce it when an agent runtime is added.",
+      "confidence": 1.0
+    },
+    {
+      "requirement_id": "6c53acb9-0216-5c58-886f-2548b990168d",
+      "requirement_description": "Automated ERP purchase order execution",
+      "source_fields": [
+        "must_refuse_topics"
+      ],
+      "classification": "IMPLEMENTABLE",
+      "requirement_type": "BEHAVIOR",
+      "implementation_status": "IMPLEMENTABLE",
+      "evidence_type": "POLICY_INSTRUCTION",
+      "classification_reason": "The requirement is response behavior that can be specified in agent instructions; the current application has no generated-agent runtime that enforces it.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [],
+      "explanation": "This is a refusal policy, not a capability to perform the prohibited operation.",
+      "recommended_action": "Preserve it as a refusal policy and enforce it when an agent runtime is added.",
+      "confidence": 1.0
+    },
+    {
+      "requirement_id": "7bc21dd2-0755-5b6e-b16d-9abe226ec6d3",
+      "requirement_description": "Live ERP inventory and purchasing integration is not configured.",
+      "source_fields": [
+        "unresolved_questions"
+      ],
+      "classification": "NEEDS_CLARIFICATION",
+      "requirement_type": "CLARIFICATION",
+      "implementation_status": "NEEDS_CLARIFICATION",
+      "evidence_type": "NONE",
+      "classification_reason": "The requirement remains explicitly unresolved in the saved intake.",
+      "evidence_sources": [],
+      "capability_details": [],
+      "supporting_tool_ids": [],
+      "missing_dependencies": [
+        "and purchasing integration"
+      ],
+      "explanation": "The requirements document identifies this item as unresolved.",
+      "recommended_action": "Clarify this requirement before proceeding.",
+      "confidence": 1.0
+    }
+  ],
+  "error_code": null,
+  "error_message": null,
+  "created_at": "2026-11-29T17:09:47.980505",
+  "updated_at": "2026-11-29T17:09:47.968385"
+}

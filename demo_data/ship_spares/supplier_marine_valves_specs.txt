@@ -1,0 +1,28 @@
+SYNTHETIC DEMONSTRATION DATA — NOT REAL SUPPLIER SPECIFICATIONS
+Document ID: SUP-NORDIC-SPEC-2026-01
+Supplier: Nordic Marine Flow Components (Synthetic Demo Supplier)
+Scope: Marine Valves and Seawater Pump Components
+
+1. Bronze Globe Valve DN50 (Part ID: SP-MV-101)
+- Body material: CuSn10 Bronze with PTFE stem packing.
+- Maximum working pressure: 16 bar at up to 180 degrees C.
+- Application: Seawater cooling and fresh-water auxiliary lines.
+- Hydrostatic shell test pressure: 24 bar per EN 12266-1.
+- Standard catalogue lead time when in stock: 5 business days ex-works.
+
+2. Stainless Gate Valve DN80 (Part ID: SP-MV-102)
+- Body material: AISI 316L stainless steel with stellite seat faces.
+- Maximum working pressure: 25 bar at up to 240 degrees C.
+- Application: Ballast, fire-main, and bilge isolation manifolds.
+- Flange drilling: PN25 per EN 1092-1.
+- Minimum order quantity for special non-stock runs: 4 units.
+
+3. Centrifugal Sea Water Pump Impeller (Part ID: SP-PM-301)
+- Material: Nickel Aluminum Bronze (NiAlBronze) for cavitation resistance.
+- Dynamic balance grade: ISO 1940 G6.3.
+- Maximum operating temperature: 95 degrees C.
+- Maximum rated pressure head: 10 bar.
+
+4. Compliance and Limitations
+- This supplier sheet does not provide live warehouse inventory counts, real-time vessel compatibility sign-offs, or binding commercial delivery guarantees.
+- Final purchase orders and emergency air-freight commitments require a verified supplier quotation outside this catalogue.

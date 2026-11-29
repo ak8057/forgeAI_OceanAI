@@ -495,6 +495,97 @@ export interface LLMProviderInfo {
   configured: boolean
 }
 
+export type CriticFailureCategory =
+  | 'RETRIEVAL_MISS'
+  | 'PROMPT_DEFECT'
+  | 'HALLUCINATION'
+  | 'WRONG_REFUSAL'
+  | 'CITATION_FAILURE'
+  | 'TOOL_FAILURE'
+  | 'PROVIDER_FAILURE'
+  | 'OTHER'
+
+export type OptimizationRunStatus = 'RUNNING' | 'COMPLETED' | 'FAILED'
+export type OptimizationDecision = 'ACCEPTED' | 'REJECTED'
+
+export interface FailureDiagnosis {
+  failure_category: CriticFailureCategory
+  affected_test_case_ids: string[]
+  explanation: string
+  supporting_evidence: string[]
+  recommended_modification: string
+  confidence: number
+}
+
+export interface ProposedChange {
+  field: string
+  change_type: string
+  reason: string
+  before_summary: string
+  after_summary: string
+}
+
+export interface OptimizationIteration {
+  iteration_id: string
+  optimization_run_id: string
+  agent_id: string
+  iteration_number: number
+  original_agent_version: string
+  candidate_agent_version: string
+  baseline_evaluation_run_id: string
+  candidate_evaluation_run_id: string | null
+  diagnosis: FailureDiagnosis[]
+  proposed_changes: ProposedChange[]
+  before_scorecard: EvaluationScorecard
+  after_scorecard: EvaluationScorecard | null
+  before_overall_score: number
+  after_overall_score: number | null
+  accepted_or_rejected: OptimizationDecision
+  rejection_reason: string | null
+  decision_reasoning: string
+  started_at: string
+  completed_at: string | null
+}
+
+export interface OptimizationRun {
+  optimization_run_id: string
+  agent_id: string
+  evaluation_set_id: string
+  baseline_evaluation_run_id: string | null
+  original_agent_version: string
+  accepted_agent_version: string
+  status: OptimizationRunStatus
+  max_iterations: number
+  iterations_completed: number
+  initial_scorecard: EvaluationScorecard | null
+  final_scorecard: EvaluationScorecard | null
+  initial_overall_score: number | null
+  final_overall_score: number | null
+  stop_reason: string | null
+  error_message: string | null
+  iterations: OptimizationIteration[]
+  started_at: string
+  completed_at: string | null
+}
+
+export interface OptimizationRunSummary {
+  optimization_run_id: string
+  agent_id: string
+  evaluation_set_id: string
+  original_agent_version: string
+  accepted_agent_version: string
+  status: OptimizationRunStatus
+  max_iterations: number
+  iterations_completed: number
+  accepted_iterations: number
+  rejected_iterations: number
+  initial_overall_score: number | null
+  final_overall_score: number | null
+  stop_reason: string | null
+  started_at: string
+  completed_at: string | null
+}
+
 export async function getHealth(): Promise<HealthResponse> {
   const response = await api.get<HealthResponse>('/health')
   return response.data
@@ -628,6 +719,130 @@ export async function getEvaluationScorecard(runId: string): Promise<EvaluationS
 
 export async function listEvaluationRuns(agentId: string): Promise<EvaluationRunSummary[]> {
   const response = await api.get<EvaluationRunSummary[]>(`/agents/${agentId}/evaluation-runs`)
+  return response.data
+}
+
+export async function startOptimization(
+  agentId: string,
+  payload?: { evaluation_set_id?: string; baseline_run_id?: string; max_iterations?: number },
+): Promise<OptimizationRun> {
+  const response = await api.post<OptimizationRun>(`/agents/${agentId}/optimizations`, payload ?? {}, {
+    timeout: 600000,
+  })
+  return response.data
+}
+
+export async function listOptimizations(agentId: string): Promise<OptimizationRunSummary[]> {
+  const response = await api.get<OptimizationRunSummary[]>(`/agents/${agentId}/optimizations`)
+  return response.data
+}
+
+export async function getOptimizationRun(optimizationRunId: string): Promise<OptimizationRun> {
+  const response = await api.get<OptimizationRun>(`/optimizations/${optimizationRunId}`)
+  return response.data
+}
+
+export async function getAcceptedAgentDefinition(agentId: string): Promise<AgentDefinition> {
+  const response = await api.get<AgentDefinition>(`/agents/${agentId}/accepted`)
+  return response.data
+}
+
+export type RuntimeExecutionStatus = 'COMPLETED' | 'REFUSED' | 'PROVIDER_ERROR'
+
+export interface RuntimeCitation {
+  document_id: string
+  document_name: string
+  chunk_id: string
+  page_number: number | null
+  row_number: number | null
+  paragraph_index: number | null
+  excerpt: string
+}
+
+export interface RuntimeEvidence {
+  document_id: string
+  document_name: string
+  chunk_id: string
+  page_number: number | null
+  row_number: number | null
+  paragraph_index: number | null
+  distance: number
+  text: string
+}
+
+export interface RuntimeToolExecution {
+  tool_id: string
+  name: string
+  operation: string
+  authorized: boolean
+  executed: boolean
+  output_summary: string
+}
+
+export interface RuntimeExecution {
+  execution_id: string
+  agent_id: string
+  agent_version: string
+  knowledge_base_id: string
+  query: string
+  status: RuntimeExecutionStatus
+  refused: boolean
+  refusal_reason: string | null
+  answer: string
+  citations: RuntimeCitation[]
+  evidence: RuntimeEvidence[]
+  tool_executions: RuntimeToolExecution[]
+  contract_valid: boolean
+  contract_violations: string[]
+  unavailable_capabilities: string[]
+  error_code: string | null
+  error_message: string | null
+  created_at: string
+}
+
+export interface RuntimeMetadata {
+  agent_id: string
+  name: string
+  description: string
+  version: string
+  approval_status: AgentApprovalStatus
+  knowledge_base_id: string
+  scope: string[]
+  allowed_topics: string[]
+  prohibited_topics: string[]
+  retrieval_config: AgentDefinition['retrieval_config']
+  chunking_config: AgentDefinition['chunking_config']
+  citation_config: AgentDefinition['citation_config']
+  tools: AgentTool[]
+  output_contract: AgentDefinition['output_contract']
+  supported_capabilities: AgentCapability[]
+  unsupported_capabilities: AgentCapability[]
+  unresolved_dependencies: AgentDependency[]
+  behavioral_rules: AgentBehaviorRule[]
+  refusal_policy: AgentDefinition['refusal_policy']
+  runtime_ready: boolean
+  unavailable_reason: string | null
+}
+
+export async function getRuntimeMetadata(agentId: string): Promise<RuntimeMetadata> {
+  const response = await api.get<RuntimeMetadata>(`/runtime/agents/${agentId}`)
+  return response.data
+}
+
+export async function executeAgentQuery(
+  agentId: string,
+  query: string,
+  agentVersion?: string,
+): Promise<RuntimeExecution> {
+  const response = await api.post<RuntimeExecution>(`/runtime/agents/${agentId}/execute`, {
+    query,
+    agent_version: agentVersion,
+  })
+  return response.data
+}
+
+export async function listAgentExecutions(agentId: string): Promise<RuntimeExecution[]> {
+  const response = await api.get<RuntimeExecution[]>(`/runtime/agents/${agentId}/executions`)
   return response.data
 }
 
