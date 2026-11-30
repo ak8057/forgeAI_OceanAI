@@ -116,26 +116,40 @@ flowchart TD
 ## 5. Critic-Optimizer Flowchart
 
 ```mermaid
+
 flowchart TD
-    START["Start Optimization (Approved Agent + Complete Baseline Run)"] -->|Incomplete or Provider-Contaminated Baseline| STOP0["409 Reject Baseline (Valid Comparison Unavailable)"]
+    START["Start Optimization (Approved Agent + Complete Baseline Run)"]
+
+    START -->|Incomplete or Provider Contaminated Baseline| STOP0["409 Reject Baseline: Valid Comparison Unavailable"]
     START --> LOOP{"Iteration <= 3?"}
-    LOOP -->|No| DONE["Stop: Reached Maximum 3 Iterations"]
-    LOOP -->|Yes| CRITIC["Critic: Classify Failed Cases (8 Categories, Exclude PROVIDER_FAILURE)"]
-    CRITIC -->|Provider Failure Found| FAIL["Stop: Mark FAILED (Valid Comparison Unavailable)"]
+
+    LOOP -->|No| DONE["Stop: Maximum 3 Iterations Reached"]
+    LOOP -->|Yes| CRITIC["Critic: Classify Failed Cases - 8 Categories, Excluding PROVIDER_FAILURE"]
+
+    CRITIC -->|Provider Failure Found| FAIL["Stop: Mark FAILED - Valid Comparison Unavailable"]
     CRITIC -->|Zero Actionable Failures| EARLY1["Stop Early: All Cases Pass"]
-    CRITIC -->|Actionable Quality Failures| PROP["Optimizer: Propose Safe Targeted Changes + Validate Invariants"]
+    CRITIC -->|Actionable Quality Failures| PROP["Optimizer: Propose Safe Targeted Changes and Validate Invariants"]
+
     PROP -->|No New Safe Changes| EARLY2["Stop Early: No Additional Improvements"]
-    PROP --> CAND["Persist Candidate Version (is_accepted=False)"]
+    PROP --> CAND["Persist Candidate Version - is_accepted = false"]
+
     CAND --> EVAL["Re-Evaluate Candidate on Same Evaluation Set"]
-    EVAL -->|Incomplete / Provider Error| FAIL
-    EVAL -->|Complete Scorecard| GATE{"Overall Improved & No Regressions?"}
-    GATE -->|Yes| ACC["Mark Candidate ACCEPTED & Update Accepted Version"]
+
+    EVAL -->|Incomplete or Provider Error| FAIL
+    EVAL -->|Complete Scorecard| GATE{"Overall Improved and No Regressions?"}
+
+    GATE -->|Yes| ACC["Mark Candidate ACCEPTED and Update Accepted Version"]
     ACC --> PERF{"Perfect Score?"}
+
     PERF -->|Yes| EARLY3["Stop Early: Perfect Score Achieved"]
     PERF -->|No| LOOP
-    GATE -->|No (Regression or No Gain)| REJ["Record REJECTED + Reason; Keep Prior Accepted Version"]
-    REJ --> LOOP_STOP["Stop Early & Preserve Rejected Candidate for Audit"]
+
+    GATE -->|No - Regression or No Gain| REJ["Record REJECTED with Reason; Keep Prior Accepted Version"]
+
+    REJ --> LOOP_STOP["Stop Early and Preserve Rejected Candidate for Audit"]
 ```
+
+
 
 ---
 
